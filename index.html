@@ -459,7 +459,10 @@ function shipPlan(){
     if (left[b.sku] >= b.qty) {
       left[b.sku] -= b.qty;
       var o = orders[b.no] || { no: b.no, d: b.d, who: b.who, pref: "", ship: "" };
-      var x = { key: "BO|" + b.no + "|" + b.sku, o: o, lines: [b], bo: true };
+      // Amazon の明細は、BOで引いた数ではなく注文の数で出す（千葉の棚から先に引いた分と一緒に送るため）
+      var al = /^AMZ-/.test(b.no) && orders[b.no] && orders[b.no].lines.filter(function(l){ return l.sku === b.sku; })[0];
+      var bl = al ? { d: b.d, no: b.no, who: b.who, sku: b.sku, name: b.name, qty: al.qty, due: b.due } : b;
+      var x = { key: "BO|" + b.no + "|" + b.sku, o: o, lines: [bl], bo: true };
       if (siteFor(b.no, b.sku) === "群馬") gm.push(x); else cb.push(x);
     } else wait.push(b);
   });
@@ -468,9 +471,10 @@ function shipPlan(){
   return { gm: gm, cb: cb, wait: wait, unknown: unknown, shippedPartial: shippedPartial, orders: orders };
 }
 
+function isAmz(no){ return /^AMZ-/.test(String(no || "")); }
 function oHead(o, extra){
-  return '<div class="oh"><span class="no">' + (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no) + '</span><span>' + md(o.d) + ' 受注（' + ageText(daysAgo(String(o.d).slice(0, 10))) + '）</span>' + (o.pref ? '<span>' + esc(o.pref) + '</span>' : '') + (extra || '') + '</div>' +
-    '<div class="who">' + esc(o.who ? o.who + ' 様' : '') + (o.ship ? ' ・ ' + esc(o.ship) : '') + '</div>';
+  return '<div class="oh"><span class="no">' + (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no) + '</span><span>' + md(o.d) + ' 受注（' + ageText(daysAgo(String(o.d).slice(0, 10))) + '）</span>' + (o.pref ? '<span>' + esc(o.pref) + '</span>' : '') + (isAmz(o.no) ? '<span class="tag wt">Amazon</span>' : '') + (extra || '') + '</div>' +
+    '<div class="who">' + [o.who ? esc(o.who) + ' 様' : '', esc(o.ship || '')].filter(function(s){ return s; }).join(' ・ ') + '</div>';
 }
 function oLine(l){ return '<div class="ln"><span class="lq">×' + l.qty + '</span><span class="lnm">' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + '<span class="lsk">' + esc(l.sku) + (l.done ? ' ・ 発送済み ' + l.done : '') + '</span></span></div>'; }
 function stampNote(){ return D.planAt ? '<div class="foot" style="margin:0 2px 10px">Wixの未発送（支払い済み）を ' + esc(D.planAt) + ' に取得。10分おきに更新されます。</div>' : '<div class="alert">出荷予定シートがまだありません。カゲヌイ本体の次の10分バッチで作られます。</div>'; }
@@ -658,12 +662,13 @@ function renderSend(){
     h += '<div class="smbtns"><button data-act="redo">番号を読み直す</button><button class="pri" data-act="verify">&#9313; 入れたので確認</button></div>';
   } else if (S.step === "cf") {
     var pv = S.preview;
-    h += '<div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div><div class="who" style="text-align:center;margin-bottom:8px">佐川急便 ・ この明細を発送済みにします</div>';
+    h += '<div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div><div class="who" style="text-align:center;margin-bottom:8px">' + (isAmz(o.no) ? 'Amazon ・ この明細を出荷済みにします' : '佐川急便 ・ この明細を発送済みにします') + '</div>';
     if (pv) pv.lines.forEach(function(l){ h += '<div class="cfl' + (l.send ? ' on' : '') + '"><span class="num">×' + (l.send ? l.remain : 0) + '</span><span>' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + (l.send ? '' : '（今回は送らない）') + '</span></div>'; });
-    h += '<div class="who" style="margin:8px 0">「送る」を押すとWixに発送が登録され、お客様に発送のお知らせが届きます（Wixのメール設定どおり）。</div>';
+    h += '<div class="who" style="margin:8px 0">' + (isAmz(o.no) ? '「送る」を押すと2分ほどでAmazonに出荷通知が入り、お客様にAmazonから発送のお知らせが届きます。' : '「送る」を押すとWixに発送が登録され、お客様に発送のお知らせが届きます（Wixのメール設定どおり）。') + '</div>';
     h += '<div class="smbtns"><button data-act="back">戻る</button><button class="pri" data-act="send">送る</button></div>';
   } else if (S.step === "ok") {
-    h += '<div class="okbig">&#10003;</div><div style="text-align:center;font-size:14px">' + (S.queued ? '伝票番号を受け付けました' : S.api ? 'Wixに発送を登録しました' : 'Wixに入っているのを確認しました') + '</div><div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div>';
+    h += '<div class="okbig">&#10003;</div><div style="text-align:center;font-size:14px">' + (S.amazon ? 'Amazonへの出荷通知を受け付けました' : S.queued ? '伝票番号を受け付けました' : S.api ? 'Wixに発送を登録しました' : 'Wixに入っているのを確認しました') + '</div><div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div>';
+    if (S.amazon) h += '<div class="foot" style="text-align:center;margin:4px 0 0">2分ほどでAmazonに反映されます。うまく入らなかったときは鈴木さんにメールが届きます。作業はこれで完了です。</div>';
     if (S.queued) h += '<div class="foot" style="text-align:center;margin:4px 0 0">この注文はWixへの登録を鈴木さんが行います（お客様への発送メールはそのときに届きます）。作業はこれで完了です。</div>';
     if (S.x.bo && !CHIBA) h += '<div class="warn">BOの出荷です。入出庫ログに「出荷（BO消込）」を入れてください。</div>';
     h += '<div class="smbtns"><button class="pri" data-act="close">閉じる</button></div>';
@@ -699,7 +704,7 @@ function saveTracking(){
   var S = SEND; S.back = "in";
   runServer("sendShipment", shipReq(S, true), function(r){
     S.preview = (r && r.lines) ? r : null; S.step = "cf"; S.msg = ""; beep("scan"); renderSend();
-  }, "Wixの注文を確認中…", function(e){
+  }, isAmz(S.x.o.no) ? "Amazonの注文を確認中…" : "Wixの注文を確認中…", function(e){
     var m = (e && e.message) ? e.message : String(e);
     if (!KM_MANUAL_RE.test(m)) return false;
     if (CHIBA) { S.step = "err"; S.msg = "この注文はアプリから登録できませんでした。伝票番号を鈴木さんに連絡してください。（" + m + "）"; beep("ng"); renderSend(); return true; }
@@ -711,8 +716,8 @@ function sendNow(){
   S.bg = function(r){ if (r && r.queued && !CHIBA) return; markSent(S, true); };
   runServer("sendShipment", shipReq(S, false), function(r){
     if (r && r.queued) { queuedDone(S, r); return; }
-    S.api = true; markSent(S, true); S.step = "ok"; renderSend();
-  }, "Wixに発送を登録中…", function(e){
+    S.api = true; S.amazon = !!(r && r.amazonQueued); markSent(S, true); S.step = "ok"; renderSend();
+  }, isAmz(S.x.o.no) ? "Amazonへの出荷通知を受付中…" : "Wixに発送を登録中…", function(e){
     var m = (e && e.message) ? e.message : String(e);
     if (!KM_MANUAL_RE.test(m)) return false;
     if (CHIBA) { S.step = "err"; S.msg = "この注文はアプリから登録できませんでした。伝票番号を鈴木さんに連絡してください。（" + m + "）"; beep("ng"); renderSend(); return true; }
@@ -841,8 +846,8 @@ function toCanvas(img, max){
 /* ---------- 伝票用リスト（印刷） ---------- */
 function printLabels(btn){
   var P = shipPlan(), sent = getSent(), cb = btn.getAttribute("data-print") === "cb";
-  var list = (cb ? P.cb : P.gm).filter(function(x){ return !sent[x.key]; });
-  if (!list.length) { alert("印刷する注文がありません"); return; }
+  var list = (cb ? P.cb : P.gm).filter(function(x){ return !sent[x.key] && !isAmz(x.o.no); });   // Amazonの宛先はセラーセントラルで（ここでは取れない）
+  if (!list.length) { alert("印刷する注文がありません（Amazonの注文の宛先はセラーセントラルの注文詳細で確認してください）"); return; }
   var nos = list.map(function(x){ return x.o.no; }).filter(function(n){ return /^[0-9]+$/.test(n); });
   btn.disabled = true; btn.textContent = "Wixから宛先を取得中…";
   var done = function(labels){
