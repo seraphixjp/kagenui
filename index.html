@@ -18,7 +18,7 @@
 <style>
 :root{
   --bg:#0a0c10; --card:#11151d; --card2:#161b25; --line:#212835;
-  --tx:#e6e8ec; --sub:#8b93a3; --dim:#5a6273;
+  --tx:#e6e8ec; --sub:#a3abba; --dim:#8a92a3;
   --kg:#5eead4; --kg2:rgba(94,234,212,.12);
   --cb:#3b82f6; --gm:#ff7a1a; --ok:#4ade80; --neg:#f87171; --warn:#fbbf24; --bo:#c084fc;
 }
@@ -32,52 +32,53 @@ header{position:sticky;top:0;z-index:5;background:rgba(10,12,16,.93);backdrop-fi
 .logo{width:28px;height:28px;flex:none}
 .brand h1{margin:0;font-family:"Rajdhani";font-weight:700;font-size:19px;letter-spacing:.12em;white-space:nowrap}
 .brand h1 small{font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--sub);margin-left:6px}
-.stamp{margin-left:auto;text-align:right;font-size:10px;white-space:nowrap;color:var(--sub);line-height:1.4}
+.stamp{margin-left:auto;text-align:right;font-size:12px;white-space:nowrap;color:var(--sub);line-height:1.4}
 .stamp .lt{color:var(--neg);font-weight:700}
 .alert.stop{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.45)}
 .carr{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px;font-size:15px}
-.carr button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:10px;min-height:40px;padding:0 14px;font-family:inherit;font-size:13px}
+.carr button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:10px;min-height:44px;padding:0 14px;font-family:inherit;font-size:13px}
 .stamp .ld{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:0}
-.reload{background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;width:32px;height:32px;font-size:16px;margin-left:8px;flex:none}
+.reload{background:none;border:1px solid var(--line);color:var(--sub);border-radius:10px;width:44px;height:44px;font-size:20px;margin-left:4px;flex:none}
 .reload.spin{animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 main{padding:12px 16px}
 .view{display:none}.view.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:12px}
-.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.sum button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 4px 8px;color:var(--tx);font-family:inherit;text-align:center}
-.sum button.on{border-color:var(--kg);background:var(--kg2)}
-.sum .v{font-size:24px;line-height:1.1}
-.sum .l{font-size:10.5px;color:var(--sub);margin-top:2px}
-.search{width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px;font-family:inherit}
+.search{width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;min-height:46px;font-size:16px;margin-bottom:8px;font-family:inherit}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--sub);border-radius:16px;padding:5px 11px;font-family:inherit;font-size:12px}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--sub);border-radius:20px;min-height:40px;padding:0 14px;font-family:inherit;font-size:13px}
+.chips button b{font-family:Rajdhani;font-weight:700;font-size:15px;margin-left:4px}
+.chips button.bad b{color:var(--neg)}
 .chips button.on{border-color:var(--kg);color:var(--kg);background:var(--kg2)}
 .it{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:7px}
 .it.cb{border-left-color:var(--cb)}.it.gm{border-left-color:var(--gm)}
 .it .l{flex:1;min-width:0}
-.it .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it .sk{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it .st{display:flex;gap:10px;font-size:11.5px;color:var(--sub);margin-top:4px;flex-wrap:wrap}
-.it .st b{font-family:Rajdhani;font-weight:600;font-size:14px;color:var(--tx);margin-left:2px}
+.it .nm{font-size:14px;line-height:1.45}
+.it .sk{font-size:12.5px;color:var(--sub);margin-top:2px;word-break:break-all}
+.it .st{display:flex;gap:4px 12px;font-size:13px;color:var(--sub);margin-top:4px;flex-wrap:wrap}
+.it .st b{font-family:Rajdhani;font-weight:600;font-size:16px;color:var(--tx);margin-left:2px}
 .it .st .cbx b{color:#93c5fd}.it .st .gmx b{color:#fdba74}
 .it .st .bo b,.it .st .bo{color:var(--neg)}
 .it .st .un b,.it .st .un{color:var(--warn)}
 .it .r{text-align:center;flex:none;min-width:52px}
 .it .r .v{font-size:28px;line-height:1}
-.it .r .c{font-size:10px;color:var(--sub);margin-top:2px}
+.it .r .c{font-size:12px;color:var(--sub);margin-top:2px}
 .z0{color:var(--dim)}.zl{color:var(--warn)}.zn{color:var(--neg)}.zp{color:var(--kg)}
-.sec{font-size:12px;color:var(--sub);letter-spacing:.08em;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
+.gh{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;background:none;border:none;border-bottom:1px solid var(--line);color:var(--tx);font-family:inherit;font-size:15px;font-weight:700;padding:0 2px;margin:4px 0 8px;text-align:left}
+.gh i{font-style:normal;font-weight:400;font-size:13px;color:var(--sub)}
+.gh em{font-style:normal;margin-left:auto;font-weight:400;font-size:13px;color:var(--sub)}
+.sec{font-size:13px;color:var(--sub);letter-spacing:.08em;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
 .sec:after{content:"";flex:1;height:1px;background:var(--line)}
 .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:7px}
 .row.bad{border-color:rgba(248,113,113,.45)}
 .row.wait{border-color:rgba(251,191,36,.4)}
-.row .t{font-size:11.5px;color:var(--sub);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.row .n{margin-top:3px;font-size:13.5px}
-.row .m{font-size:11.5px;color:var(--sub);margin-top:3px;word-break:break-all}
+.row .t{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row .n{margin-top:3px;font-size:14px;line-height:1.45}
+.row .no{font-family:Rajdhani;font-weight:700;font-size:17px;color:var(--tx)}
+.row .m{font-size:12.5px;color:var(--sub);margin-top:3px;word-break:break-all}
 .row .q{float:right;font-size:20px;margin-left:8px}
-.tag{font-size:10.5px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--sub)}
+.tag{font-size:12px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--sub)}
 .tag.cb{color:#93c5fd;border-color:rgba(59,130,246,.45)}
 .tag.gm{color:#fdba74;border-color:rgba(255,122,26,.45)}
 .tag.ok{color:var(--ok);border-color:rgba(74,222,128,.4)}
@@ -87,85 +88,101 @@ main{padding:12px 16px}
 .health{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
 .health>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
 .health .v{font-size:16px;margin-top:2px}
-.health .l{font-size:10.5px;color:var(--sub)}
+.health .l{font-size:12px;color:var(--sub)}
 .ln{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line);font-size:13px}
 .row .ln:first-of-type{margin-top:6px}
 .lq{color:var(--kg);font-size:16px;min-width:28px}
 .lnm{flex:1;min-width:0}
-.lsk{display:block;font-size:11px;color:var(--sub)}
-.lop{display:inline-block;margin:3px 0 1px;font-size:12px;color:#fde68a;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:6px;padding:1px 7px}
+.lsk{display:block;font-size:12.5px;color:var(--sub)}
+.lop{display:inline-block;margin:3px 0 1px;font-size:13px;color:#fde68a;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:6px;padding:1px 7px}
 .pick .ln:first-child{border-top:none}
-.ord{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:11px 12px 9px 52px;margin-bottom:8px}
+.ord{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px 12px 12px 56px;margin-bottom:10px}
 .ord.gm{border-left-color:var(--gm)}.ord.cb{border-left-color:var(--cb)}.ord.bo{border-left-color:var(--bo)}
 .ord.bad{border-color:rgba(248,113,113,.5);border-left-color:var(--neg)}
-.ord.done{opacity:.45}
+.ord.done{opacity:.6}
 .ord.nock{padding-left:14px}
-.ck{position:absolute;left:12px;top:13px;width:28px;height:28px;border-radius:8px;border:2px solid var(--gm);color:#0a0c10;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
-.ord.bo .ck{border-color:var(--bo)}
+.ck{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:8px;border:2px solid var(--gm);color:#0a0c10;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.ord.cb .ck{border-color:var(--cb)}.ord.bo .ck{border-color:var(--bo)}
 .ord.done .ck,.ord.packed .ck{background:var(--ok);border-color:var(--ok)}
-.oh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
-.oh .no{font-family:Rajdhani;font-weight:700;font-size:16px;color:var(--tx)}
-.who{font-size:12.5px;color:var(--sub);margin-top:2px}
-.ord .ln{margin-top:6px;font-size:13.5px}
+.oh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.oh .no{font-family:Rajdhani;font-weight:700;font-size:18px;color:var(--tx)}
+.who{font-size:13px;color:var(--sub);margin-top:2px}
+.ord .ln{margin-top:6px;padding:6px 0 0;font-size:14.5px;line-height:1.45}
 .ord .lq,.pick .lq{font-family:Rajdhani;font-weight:700;font-size:18px;min-width:30px}
 .tag.bo{color:var(--bo);border-color:rgba(192,132,252,.45)}
-.prog{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin-top:8px}
+.prog{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin:0 0 8px}
+.tbar{display:flex;align-items:center;gap:10px;margin:2px 0 8px}
+.tbar b{font-size:20px;white-space:nowrap}
+.tbar span{color:var(--sub);font-size:13px;flex:1;min-width:0}
+.tbar button{flex:none;background:none;border:1px solid rgba(94,234,212,.45);color:var(--kg);border-radius:10px;min-height:44px;padding:0 14px;font-family:inherit;font-weight:700;font-size:14px}
+.tbar button:disabled{color:var(--dim);border-color:var(--line);font-weight:400}
+.hint{color:var(--sub);font-size:12.5px;margin:0 2px 8px}
+.pickh{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--tx);font-family:inherit;font-size:14px;padding:0 14px;margin-bottom:10px;text-align:left}
+.pickh em{font-style:normal;margin-left:auto;color:var(--sub);font-size:13px}
+.pickh.on{border-radius:12px 12px 0 0;margin-bottom:0}
+.pickh.on+.pick{border-top:none;border-radius:0 0 12px 12px;padding-top:4px}
 .prog i{display:block;height:100%;background:var(--ok)}
 .bosku{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bo);border-radius:12px;padding:11px 12px;margin-bottom:9px}
 .bosku.bad{border-left-color:var(--neg)}
 .bosku .top{display:flex;gap:10px;align-items:flex-start}
-.bosku .nm{flex:1;min-width:0;font-size:13.5px}
-.bosku .nm small{display:block;color:var(--sub);font-size:11px;margin-top:1px}
+.bosku .nm{flex:1;min-width:0;font-size:14px;line-height:1.45}
+.bosku .nm small{display:block;color:var(--sub);font-size:12.5px;margin-top:1px}
 .bosku .q{text-align:right;flex:none}
 .bosku .q .v{font-size:24px;line-height:1;color:var(--bo)}
-.bosku .q .c{font-size:10px;color:var(--sub)}
+.bosku .q .c{font-size:12px;color:var(--sub)}
 .bosku .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .bolist{display:none}
 .bosku.open .bolist{display:block}
-.bl{display:flex;gap:8px;align-items:center;font-size:12px;padding:6px 0 0;border-top:1px dashed var(--line);margin-top:7px;flex-wrap:wrap}
-.bl .no{font-family:Rajdhani;font-weight:700;font-size:14px}
+.bl{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 0 0;border-top:1px dashed var(--line);margin-top:7px;flex-wrap:wrap}
+.bl .no{font-family:Rajdhani;font-weight:700;font-size:16px}
 .bl .w{color:var(--sub);flex:1;min-width:80px}
-.alert{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}
+.alert{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
 .empty{color:var(--dim);text-align:center;padding:26px 0}
-.foot{color:var(--dim);font-size:11px;line-height:1.6;margin:14px 2px}
-.btn{display:block;text-align:center;background:var(--kg2);border:1px solid rgba(94,234,212,.4);color:var(--kg);border-radius:12px;padding:11px;text-decoration:none;font-size:13px;margin-top:6px}
+.foot{color:var(--sub);font-size:12px;line-height:1.6;margin:14px 2px}
+.btn{display:block;text-align:center;background:var(--kg2);border:1px solid rgba(94,234,212,.4);color:var(--kg);border-radius:12px;padding:11px;min-height:44px;text-decoration:none;font-size:14px;margin-top:6px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(13,16,22,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav .wrap{display:flex}
-nav button{flex:1;background:none;border:none;color:var(--dim);padding:9px 0 8px;font-family:inherit;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+nav button{flex:1;background:none;border:none;color:var(--dim);padding:9px 0 8px;font-family:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--kg)}
-nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--neg);color:#fff;border-radius:8px;font-size:9.5px;min-width:16px;padding:0 4px;line-height:15px;font-family:Rajdhani;font-weight:700}
-.sendrow{display:flex;justify-content:flex-end;margin-top:8px}
-.sendbtn{background:var(--kg2);border:1px solid rgba(94,234,212,.45);color:var(--kg);border-radius:9px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:700}
-.sendbtn:disabled{background:none;border-color:var(--line);color:var(--dim);font-weight:400;font-size:12px}
+nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:#dc2626;color:#fff;border-radius:9px;font-size:12px;min-width:18px;padding:0 4px;line-height:18px;font-family:Rajdhani;font-weight:700}
+.sendrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.sendbtn{flex:1;background:var(--kg);border:none;color:#0a0c10;border-radius:10px;min-height:48px;padding:0 14px;font-family:inherit;font-size:15px;font-weight:700}
+#donebar{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:7;display:none;padding:0 12px}
+#donebar.on{display:block}
+#donebar>div{max-width:596px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#0f2a1c;border:1px solid rgba(74,222,128,.55);border-radius:14px;padding:8px 4px 8px 14px;font-size:14px;line-height:1.45}
+#donebar.ng>div{background:#331516;border-color:rgba(248,113,113,.55)}
+#donebar p{flex:1;min-width:0;margin:0}
+#donebar small{display:block;color:var(--sub);font-size:13px}
+#donebar small .num{color:var(--tx);font-size:16px}
+#donebar button{flex:none;width:44px;height:44px;background:none;border:none;color:var(--sub);font-size:24px;line-height:1}
 .sm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 .sm.hidden{display:none}
 .smbox{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:620px;max-height:92vh;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .smh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin-bottom:2px}
 .smh .no{font-family:Rajdhani;font-size:20px}
-.smx{margin-left:auto;background:none;border:none;color:var(--sub);font-size:26px;line-height:1}
-.lbl2{font-size:11.5px;color:var(--sub);margin:6px 0 6px}
+.smx{margin-left:auto;background:none;border:none;color:var(--sub);font-size:28px;line-height:1;width:44px;height:44px}
+.lbl2{font-size:13px;color:var(--sub);margin:6px 0 6px}
 .chk{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:10px;padding:9px 10px;margin-bottom:6px;font-size:13.5px}
 .chk input{width:20px;height:20px;margin:1px 0 0;accent-color:#5eead4;flex:none}
 .bigbtn{display:block;width:100%;background:var(--kg);color:#0a0c10;border:none;border-radius:12px;padding:14px;font-family:inherit;font-size:15px;font-weight:700}
 .trin{display:block;width:100%;margin-top:8px;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:12px;font-family:Rajdhani,monospace;font-size:22px;letter-spacing:.08em;text-align:center}
-.trst{min-height:20px;font-size:12.5px;text-align:center;margin-top:6px}
-.smmsg{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.35);color:#fecaca;border-radius:10px;padding:9px 11px;font-size:12.5px;margin-top:8px}
+.trst{min-height:20px;font-size:13.5px;text-align:center;margin-top:6px}
+.smmsg{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.35);color:#fecaca;border-radius:10px;padding:9px 11px;font-size:13.5px;margin-top:8px}
 .smbtns{display:flex;gap:10px;margin-top:14px}
 .smbtns button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:13px;font-family:inherit;font-size:14px}
 .smbtns button.pri{background:var(--kg);border-color:var(--kg);color:#0a0c10;font-weight:700}
 .smbtns button:disabled{opacity:.35}
 .trbig{text-align:center;font-size:30px;letter-spacing:.06em;margin:6px 0 0;color:var(--kg)}
-.cfl{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line);font-size:13px;color:var(--dim)}
+.cfl{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line);font-size:14px;color:var(--dim)}
 .cfl.on{color:var(--tx)}
 .cfl .num{min-width:30px;font-size:17px}
 .cfl.on .num{color:var(--kg)}
-.cfl small{display:block;color:var(--sub);font-size:11px}
-.warn{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:9px 11px;font-size:12.5px;margin-top:12px;line-height:1.5}
+.cfl small{display:block;color:var(--sub);font-size:12.5px}
+.warn{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:9px 11px;font-size:13.5px;margin-top:12px;line-height:1.5}
 .cands{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .cands button{background:var(--card2);border:1px solid rgba(94,234,212,.45);color:var(--kg);border-radius:10px;padding:10px;font-family:Rajdhani,monospace;font-size:20px;letter-spacing:.06em}
 .okbig{text-align:center;font-size:44px;color:var(--ok);margin:6px 0 2px}
-.prbtn{display:block;width:100%;background:var(--card);border:1px solid rgba(94,234,212,.45);color:var(--kg);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;font-weight:700;margin-bottom:12px}
 #print{display:none}
 @media print{
   /* 余白はページ側でなく#printの内側に取る。APKはWebViewの地が黒で、@pageの余白にその色が印刷されるため（2026-10-19） */
@@ -208,6 +225,7 @@ header{padding-top:calc(10px + env(safe-area-inset-top))}
 .qrbox svg{display:block;width:100%;height:auto}
 body.chiba #nav button:not([data-v="cb"]):not([data-v="today"]){display:none}
 body.chiba #nav button[data-v="cb"]{order:-1}
+@media(max-width:380px){.brand h1 small{display:none}}
 #err{display:none;margin:16px;padding:12px;border-radius:12px;border:1px solid rgba(248,113,113,.4);color:var(--neg);font-size:13px}
 </style>
 </head>
@@ -234,8 +252,8 @@ body.chiba #nav button[data-v="cb"]{order:-1}
   <section class="view" id="v-cb"></section>
   <section class="view" id="v-bo"></section>
   <section class="view" id="v-stock">
-    <div class="sum" id="sum"></div>
     <input class="search" id="q" type="search" placeholder="品名・SKUで絞り込み">
+    <div class="chips" id="fils"></div>
     <div class="chips" id="cars"></div>
     <div class="chips" id="sites">
       <button data-v="" class="on">両拠点</button><button data-v="千葉">千葉の担当</button><button data-v="群馬">群馬の担当</button>
@@ -257,6 +275,7 @@ body.chiba #nav button[data-v="cb"]{order:-1}
   <button data-v="log"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>ログ<span class="badge" id="b-log" style="display:none"></span></button>
 </div></nav>
 
+<div id="donebar" role="status"></div>
 <div id="print"></div>
 <div class="sm hidden" id="sm"><div class="smbox" id="smbox"></div></div>
 <input type="file" id="cam" accept="image/*" capture="environment" style="display:none">
@@ -267,6 +286,7 @@ body.chiba #nav button[data-v="cb"]{order:-1}
 var D = null, view = "today", fil = "all", car = "", site = "", logv = "moves";
 var CHIBA = false;   // 蔡さん用の合言葉で開いたとき（千葉出荷だけ）
 var BY = {}, UN = {};
+var pickOpen = false, gOpen = { 0: true }, boMode = "";   // 「棚から取る数」・在庫の区分・BOの見方を開いているか
 
 /* ---------- サーバー呼び出し（2026-10-03 アプリ化） ----------
  * GASの画面として開いたとき … google.script.run
@@ -298,6 +318,8 @@ function call(fn, args){
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+/** 商品名の頭の【仕様変更】などを省く（車種の【VB/VN】などは残す）。印刷には使わない */
+function cleanName(n){ return String(n || "").replace(/^(【(仕様変更|世界先行販売|予約受付中|先行予約)[^】]*】\s*)+/, ""); }
 function md(s){ return s && s.length >= 10 ? (+s.slice(5, 7)) + "/" + (+s.slice(8, 10)) : esc(s); }
 function daysAgo(s){
   if (!s || s.length < 10) return null;
@@ -391,45 +413,45 @@ function updateBadges(){
 function badge(id, n){ var b = $(id); b.style.display = n ? "" : "none"; b.textContent = n > 99 ? "99+" : n; }
 function pending(){ return D.moves.filter(function(r){ return !r[9]; }); }
 
-/* ---------- 在庫 ---------- */
+/* ---------- 在庫（2026-12-23から、台帳の順ではなく足りない順に区切る） ---------- */
+var GROUPS = ["足りない（BOの方が多い）", "在庫切れ", "残り1〜2", "在庫あり", "数が出ない商品"];
+function groupOf(r){ var j = r[8]; return j == null ? 4 : j < 0 ? 0 : j === 0 ? 1 : j <= 2 ? 2 : 3; }
 function renderStock(){
-  var live = D.items.filter(function(r){ return r[8] != null; });
-  var cnt = {
-    out: live.filter(function(r){ return r[8] <= 0; }).length,
-    low: live.filter(function(r){ return r[8] >= 1 && r[8] <= 2; }).length,
-    bo: D.items.filter(function(r){ return r[7] > 0; }).length,
-    un: D.items.filter(function(r){ return UN[r[0]]; }).length
-  };
-  var tiles = [["out", cnt.out, "在庫切れ", "zn"], ["low", cnt.low, "残り1〜2", "zl"], ["bo", cnt.bo, "BOあり", "zn"], ["un", cnt.un, "未出荷あり", "zl"]];
-  $("sum").innerHTML = tiles.map(function(t){
-    return '<button data-v="' + t[0] + '" class="' + (fil === t[0] ? 'on' : '') + '"><div class="v num ' + (t[1] ? t[3] : 'z0') + '">' + t[1] + '</div><div class="l">' + t[2] + '</div></button>';
-  }).join("");
+  var fils = [["all", "全部", D.items.length], ["bo", "BOあり", D.items.filter(function(r){ return r[7] > 0; }).length],
+              ["un", "未出荷あり", D.items.filter(function(r){ return UN[r[0]]; }).length]];
+  $("fils").innerHTML = fils.map(function(t){ return '<button data-v="' + t[0] + '" class="' + (fil === t[0] ? 'on' : '') + '">' + t[1] + '<b>' + t[2] + '</b></button>'; }).join("");
 
-  var q = $("q").value.trim().toLowerCase();
+  var q = $("q").value.trim().toLowerCase(), narrow = !!(q || fil !== "all");   // 絞り込んだときは全部開く
   var list = D.items.filter(function(r){
     if (car && r[2] !== car) return false;
     if (site && r[3].indexOf(site) < 0) return false;
     if (q && (r[0] + " " + r[1]).toLowerCase().indexOf(q) < 0) return false;
-    if (fil === "out") return r[8] != null && r[8] <= 0;
-    if (fil === "low") return r[8] != null && r[8] >= 1 && r[8] <= 2;
     if (fil === "bo") return r[7] > 0;
     if (fil === "un") return !!UN[r[0]];
     return true;
   });
   if (!list.length) { $("slist").innerHTML = '<div class="empty">該当する商品はありません</div>'; return; }
   var tot = list.reduce(function(a, r){ return a + Math.max(0, r[6]); }, 0);
-  var h = '<div class="sub" style="margin:2px 2px 8px;font-size:12px;color:var(--sub)">' + list.length + '品目 ・ 棚の合計 <span class="num" style="color:var(--tx);font-size:14px">' + tot + '</span> 個</div>';
-  list.forEach(function(r){
-    var j = r[8], u = UN[r[0]], cls = r[3].indexOf("千葉") >= 0 ? " cb" : r[3].indexOf("群馬") >= 0 ? " gm" : "";
-    h += '<div class="it' + cls + '"><div class="l"><div class="nm">' + esc(r[1] || r[0]) + '</div>';
-    h += '<div class="sk">' + esc(r[0]) + (r[2] ? ' ・ ' + esc(r[2]) : '') + '</div>';
-    h += '<div class="st"><span class="cbx">千葉<b>' + r[4] + '</b></span><span class="gmx">群馬<b>' + r[5] + '</b></span>';
-    if (r[7] > 0) h += '<span class="bo">BO<b>' + r[7] + '</b></span>';
-    if (u) h += '<span class="un">未出荷<b>' + u[1] + '</b></span>';
-    h += '</div></div><div class="r"><div class="v num ' + zc(j) + '">' + (j == null ? '—' : j) + '</div><div class="c">出荷可能</div></div></div>';
+  var h = '<div class="hint">' + list.length + '品目 ・ 棚の合計 <span class="num" style="color:var(--tx);font-size:15px">' + tot + '</span> 個</div>';
+  GROUPS.forEach(function(name, g){
+    var rows = list.filter(function(r){ return groupOf(r) === g; });
+    if (!rows.length) return;
+    if (g === 0) rows.sort(function(a, b){ return a[8] - b[8]; });
+    var open = narrow || !!gOpen[g];
+    h += '<button class="gh" data-g="' + g + '" aria-expanded="' + open + '">' + name + '<i>' + rows.length + '品目</i>' + (narrow ? '' : '<em>' + (open ? '閉じる ▴' : '開く ▾') + '</em>') + '</button>';
+    if (open) h += rows.map(stockRow).join("");
   });
   h += '<div class="foot">左の色は出荷担当（青＝千葉・橙＝群馬）。出荷可能＝千葉＋群馬−BO で、Wixに出ている数。マイナスはBOが在庫を上回っている状態。数の修正は MIKURA か入出庫ログから。</div>';
   $("slist").innerHTML = h;
+}
+function stockRow(r){
+  var j = r[8], u = UN[r[0]], cls = r[3].indexOf("千葉") >= 0 ? " cb" : r[3].indexOf("群馬") >= 0 ? " gm" : "";
+  var h = '<div class="it' + cls + '"><div class="l"><div class="nm">' + esc(cleanName(r[1]) || r[0]) + '</div>';
+  h += '<div class="sk">' + esc(r[0]) + (r[2] ? ' ・ ' + esc(r[2]) : '') + '</div>';
+  h += '<div class="st"><span class="cbx">千葉<b>' + r[4] + '</b></span><span class="gmx">群馬<b>' + r[5] + '</b></span>';
+  if (r[7] > 0) h += '<span class="bo">BO<b>' + r[7] + '</b></span>';
+  if (u) h += '<span class="un">未出荷<b>' + u[1] + '</b></span>';
+  return h + '</div></div><div class="r"><div class="v num ' + zc(j) + '">' + (j == null ? '—' : j) + '</div><div class="c">出荷可能</div></div></div>';
 }
 
 /* ---------- 出荷（今日・千葉・BO） ---------- */
@@ -501,39 +523,63 @@ function shipPlan(){
 }
 
 function isAmz(no){ return /^AMZ-/.test(String(no || "")); }
-function oHead(o, extra){
-  return '<div class="oh"><span class="no">' + (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no) + '</span><span>' + md(o.d) + ' 受注（' + ageText(daysAgo(String(o.d).slice(0, 10))) + '）</span>' + (o.pref ? '<span>' + esc(o.pref) + '</span>' : '') + (isAmz(o.no) ? '<span class="tag wt">Amazon</span>' : '') + (extra || '') + '</div>' +
-    '<div class="who">' + [o.who ? esc(o.who) + ' 様' : '', esc(o.ship || '')].filter(function(s){ return s; }).join(' ・ ') + '</div>';
+/** Amazonの出荷期限。残りが1日を切ったら赤にする */
+function amzDue(o){
+  var m = isAmz(o.no) && /出荷期限 ([0-9]+)\/([0-9]+) ([0-9]+):([0-9]+)/.exec(o.ship || "");
+  if (!m) return "";
+  var y = +D.now.slice(0, 4), n = jst(D.now), at = function(y){ return Date.UTC(y, m[1] - 1, +m[2], m[3] - 9, +m[4]); };
+  var t = at(y); if (t < n - 180 * 86400000) t = at(y + 1); else if (t > n + 180 * 86400000) t = at(y - 1);   // 年をまたぐ期限
+  return '<span class="tag ' + (t - n < 86400000 ? 'ng' : 'wt') + '">期限 ' + m[1] + '/' + m[2] + ' ' + m[3] + ':' + m[4] + '</span>';
 }
-function oLine(l){ return '<div class="ln"><span class="lq">×' + l.qty + '</span><span class="lnm">' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + '<span class="lsk">' + esc(l.sku) + (l.done ? ' ・ 発送済み ' + l.done : '') + '</span></span></div>'; }
+function oHead(o, extra){
+  var am = isAmz(o.no);
+  return '<div class="oh"><span class="no">' + (am ? 'Amazon' : (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no)) + '</span><span>' + md(o.d) + '（' + ageText(daysAgo(String(o.d).slice(0, 10))) + '）</span>' + amzDue(o) + (extra || '') + '</div>' +
+    '<div class="who">' + (am ? [esc(String(o.no).replace(/^AMZ-/, "")), o.who ? esc(o.who) + ' 様' : ''] : [o.who ? esc(o.who) + ' 様' : '', esc(o.pref || ''), esc(o.ship || '')]).filter(function(s){ return s; }).join(' ・ ') + '</div>';
+}
+function oLine(l){ return '<div class="ln"><span class="lq">×' + l.qty + '</span><span class="lnm">' + esc(cleanName(l.name)) + (l.opt ? '<br><span class="lop">' + esc(l.opt) + '</span>' : '') + '<span class="lsk">' + esc(l.sku) + (l.done ? ' ・ 発送済み ' + l.done : '') + '</span></span></div>'; }
+/** 一番上の知らせ（取り込みが止まっているときだけ）。いつもの取得時刻は右上と一番下に出す */
 function stampNote(){
   if (planStopped()) return '<div class="alert stop"><b>Wixからの取り込みが ' + esc(D.planAt) + ' から止まっています。</b><br>そのあとの注文がこの一覧に出ていないかもしれません。' + (CHIBA ? '鈴木さんに知らせてください。' : 'Wixの注文画面も見て確かめてください。') + '</div>';
-  return D.planAt ? '<div class="foot" style="margin:0 2px 10px">Wixの未発送（支払い済み）を ' + esc(D.planAt) + ' に取得。10分おきに更新されます。</div>' : '<div class="alert">出荷予定シートがまだありません。カゲヌイ本体の次の10分バッチで作られます。</div>';
+  return D.planAt ? '' : '<div class="alert">出荷予定シートがまだありません。カゲヌイ本体の次の10分バッチで作られます。</div>';
+}
+function planFoot(){ return D.planAt ? 'Wixの未発送（支払い済み）を ' + esc(D.planAt) + ' に取得。10分おきに更新されます。' : ''; }
+
+/** 残りの件数・進み具合・印刷ボタン。print＝data-print の値 */
+function shipBar(todo, fin, packed, print){
+  var pk = todo.filter(function(x){ return packed[x.key]; }).length, tot = todo.length + fin.length;
+  return '<div class="tbar"><b>残り ' + todo.length + '件</b><span>梱包済み ' + pk + (fin.length ? ' ・ 発送済み ' + fin.length : '') + '</span>' +
+    (todo.length ? '<button data-print="' + print + '">宛先を印刷</button>' : '') + '</div><div class="prog"><i style="width:' + (tot ? (pk + fin.length) / tot * 100 : 0) + '%"></i></div>';
+}
+var SHIP_HINT = '<div class="hint">注文を押すと「梱包済み」になり、伝票を読めます。</div>';
+/** 発送済みの注文は一覧の下に集める */
+function doneBlock(fin, cls, packed, sent, trs){
+  return fin.length ? '<div class="sec">発送済み（10分ほどで消えます）</div>' + fin.map(function(x){ return ordCard(x, cls, packed, sent, trs); }).join("") : '';
+}
+/** 棚から取る数。ふだんは畳んでおく。発送済みの注文の分は数えない */
+function pickBlock(todo){
+  var pick = {}, order = [], n = 0;
+  todo.forEach(function(x){ x.lines.forEach(function(l){
+    var k = l.sku + "|" + (l.opt || "");                      // アダプター違いは別に数える
+    if (!pick[k]) { pick[k] = { name: l.name, sku: l.sku, opt: l.opt, qty: 0 }; order.push(k); }
+    pick[k].qty += l.qty; n += l.qty;
+  }); });
+  if (!n) return "";
+  order.sort(function(a, b){ return a < b ? -1 : 1; });
+  return '<button class="pickh' + (pickOpen ? ' on' : '') + '" data-pick="1" aria-expanded="' + pickOpen + '">棚から取る数 <b>' + n + '点</b><em>' + (pickOpen ? '閉じる ▴' : '開く ▾') + '</em></button>' +
+    (pickOpen ? '<div class="card pick">' + order.map(function(k){ return oLine(pick[k]); }).join("") + '</div>' : '');
 }
 
 /** 今日出荷（群馬から自分で出すもの） */
 function renderToday(){
   if (CHIBA) return renderGmView();
-  var P = shipPlan(), packed = getPacked(), h = stampNote();
-  if (P.gm.length) h += '<button class="prbtn" data-print="1">&#128424; 伝票用リストを印刷（住所・電話つき）</button>';
-  var sent = getSent(), trs = getTr();
-  var total = P.gm.length, done = P.gm.filter(function(x){ return packed[x.key] || sent[x.key]; }).length;
-  if (!total) { $("v-today").innerHTML = h + '<div class="empty">今日群馬から出すものはありません</div>' + unknownBlock(P); return; }
-  h += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;color:var(--sub)">梱包済み</span><span class="num" style="font-size:26px">' + done + '<span style="font-size:15px;color:var(--sub)"> / ' + total + ' 件</span></span></div><div class="prog"><i style="width:' + (done / total * 100) + '%"></i></div></div>';
-  var pick = {}, order = [];
-  P.gm.forEach(function(x){ x.lines.forEach(function(l){
-    var k = l.sku + "|" + (l.opt || "");                      // アダプター違いは別に数える
-    if (!pick[k]) { pick[k] = { name: l.name, sku: l.sku, opt: l.opt, q: 0 }; order.push(k); }
-    pick[k].q += l.qty;
-  }); });
-  order.sort(function(a, b){ return a < b ? -1 : 1; });
-  h += '<div class="sec">棚から取る数</div><div class="card pick">';
-  order.forEach(function(k){ var p = pick[k]; h += '<div class="ln"><span class="lq">×' + p.q + '</span><span class="lnm">' + esc(p.name) + (p.opt ? '<span class="lop">' + esc(p.opt) + '</span>' : '') + '<span class="lsk">' + esc(p.sku) + '</span></span></div>'; });
-  h += '</div>';
-  h += '<div class="sec">注文（タップで梱包済み → 伝票を読む → 発送登録）</div>';
-  P.gm.forEach(function(x){ h += ordCard(x, "gm", packed, sent, trs); });
-  h += unknownBlock(P);
-  h += '<div class="foot">チェックはこのスマホの中だけに残ります（日付が変わるとリセット）。「伝票を読む」→「送る」を押すと、お客様に発送のお知らせが届きます。' + (P.shippedPartial ? '一部発送済みの注文で先に出た明細 ' + P.shippedPartial + '件は除いています（' + (/発送記録OK/.test(D.planState || "") ? 'Wixの発送記録で確認' : '発送記録が取れなかったので推定') + '）。' : '') + '</div>';
+  var P = shipPlan(), packed = getPacked(), sent = getSent(), trs = getTr(), h = stampNote();
+  if (!P.gm.length) { $("v-today").innerHTML = h + '<div class="empty">今日群馬から出すものはありません</div>' + unknownBlock(P) + '<div class="foot">' + planFoot() + '</div>'; return; }
+  var todo = P.gm.filter(function(x){ return !sent[x.key]; }), fin = P.gm.filter(function(x){ return sent[x.key]; });
+  h += shipBar(todo, fin, packed, "1") + pickBlock(todo);
+  h += todo.length ? SHIP_HINT : '<div class="empty">今日の分はすべて発送登録しました</div>';
+  todo.forEach(function(x){ h += ordCard(x, "gm", packed, sent, trs); });
+  h += unknownBlock(P) + doneBlock(fin, "gm", packed, sent, trs);
+  h += '<div class="foot">' + planFoot() + 'チェックはこのスマホの中だけに残ります（日付が変わるとリセット）。「送る」を押すと、お客様に発送のお知らせが届きます。' + (P.shippedPartial ? '一部発送済みの注文で先に出た明細 ' + P.shippedPartial + '件は除いています（' + (/発送記録OK/.test(D.planState || "") ? 'Wixの発送記録で確認' : '発送記録が取れなかったので推定') + '）。' : '') + '</div>';
   $("v-today").innerHTML = h;
 }
 /** 蔡さん用: 群馬から出す注文を見るだけ（チェック・伝票読取・印刷なし） */
@@ -553,10 +599,10 @@ function ordCard(x, cls, packed, sent, trs, extra){
   return '<div class="ord ' + (x.bo ? 'bo' : cls) + (sent[x.key] ? ' done' : on ? ' packed' : '') + '" data-pk="' + esc(x.key) + '"><span class="ck">' + (on ? '&#10003;' : '') + '</span>' +
     oHead(x.o, (x.bo ? '<span class="tag bo">BO・入荷済み</span>' : '') + (extra || '')) + x.lines.map(oLine).join("") +
     (x.bo && !CHIBA ? '<div class="foot" style="margin:6px 0 0">' + boNote(x.o.no) + '</div>' : '') +
-    '<div class="sendrow">' + (sent[x.key] ? '<span class="tag ok">発送連絡済み ' + fmtTr(sent[x.key]) + '</span>' :
-      !packed[x.key] ? '<button class="sendbtn" disabled>伝票を読む（梱包チェック後に押せます）</button>' :
-      trs[x.key] ? '<span class="tag wt" style="margin-right:auto;align-self:center">番号 ' + fmtTr(trs[x.key].t) + '</span><button class="sendbtn" data-send="' + esc(x.key) + '">Wixで入力</button>' :
-      '<button class="sendbtn" data-send="' + esc(x.key) + '">伝票を読む</button>') + '</div></div>';
+    (sent[x.key] ? '<div class="sendrow"><span class="tag ok">発送連絡済み ' + fmtTr(sent[x.key]) + '</span></div>' :
+      !packed[x.key] ? '' :                                     // 梱包チェックが先。押すまでボタンは出さない
+      trs[x.key] ? '<div class="sendrow"><span class="tag wt">番号 ' + fmtTr(trs[x.key].t) + '</span><button class="sendbtn" data-send="' + esc(x.key) + '">Wixで入力</button></div>' :
+      '<div class="sendrow"><button class="sendbtn" data-send="' + esc(x.key) + '">伝票を読む</button></div>') + '</div>';
 }
 /** BOの消込の案内。Wixの注文は発送記録を見て本体（bo_auto.gs）が入出庫ログに入れる。Amazonの注文だけは今も手で入れる（2026-12-23） */
 function boNote(no){
@@ -583,29 +629,36 @@ function waitingBlock(){
   return h + '</div>';
 }
 function renderCb(){
-  var P = shipPlan(), h = stampNote() + waitingBlock();
-  var late = P.cb.filter(function(x){ return !x.bo && daysAgo(String(x.o.d).slice(0, 10)) >= 3; }).length;
-  h += '<div class="health"><div><div class="l">千葉の未発送</div><div class="v num">' + P.cb.length + '件</div></div><div><div class="l">3日以上たった</div><div class="v num ' + (late ? 'zn' : 'z0') + '">' + late + '件</div></div><div><div class="l">入荷済みBO</div><div class="v num">' + P.cb.filter(function(x){ return x.bo; }).length + '件</div></div></div>';
-  if (!P.cb.length) { $("v-cb").innerHTML = h + '<div class="empty">千葉の未発送はありません</div>'; return; }
-  var packed = getPacked(), sent = getSent(), trs = getTr();
-  if (CHIBA) h += '<button class="prbtn" data-print="cb">&#128424; 伝票用リストを印刷（住所・電話つき）</button>';
-  h += '<div class="sec">注文（タップで梱包済み → 伝票を読む → 発送登録）</div>';
-  P.cb.forEach(function(x){
+  var P = shipPlan(), packed = getPacked(), sent = getSent(), trs = getTr(), h = stampNote() + waitingBlock();
+  var todo = P.cb.filter(function(x){ return !sent[x.key]; }), fin = P.cb.filter(function(x){ return sent[x.key]; });
+  var late = todo.filter(function(x){ return !x.bo && daysAgo(String(x.o.d).slice(0, 10)) >= 3; }).length;
+  if (!CHIBA) h += '<div class="health"><div><div class="l">千葉の未発送</div><div class="v num">' + todo.length + '件</div></div><div><div class="l">3日以上たった</div><div class="v num ' + (late ? 'zn' : 'z0') + '">' + late + '件</div></div><div><div class="l">入荷済みBO</div><div class="v num">' + todo.filter(function(x){ return x.bo; }).length + '件</div></div></div>';
+  if (!P.cb.length) { $("v-cb").innerHTML = h + '<div class="empty">千葉の未発送はありません</div><div class="foot">' + planFoot() + '</div>' + (CHIBA ? CB_UNPAIR : ''); return; }
+  if (CHIBA) h += shipBar(todo, fin, packed, "cb");
+  h += todo.length ? SHIP_HINT : '<div class="empty">未発送はすべて発送登録しました</div>';
+  todo.forEach(function(x){
     var age = daysAgo(String(x.o.d).slice(0, 10)), lt = !x.bo && age >= 3;
     h += ordCard(x, "cb", packed, sent, trs, lt && !CHIBA ? '<span class="tag ng">' + age + '日経過・要確認</span>' : '');
   });
-  h += CHIBA ? '<div class="foot">梱包したら注文をタップ →「伝票を読む」で佐川の伝票番号を読み取り →「送る」でWixに発送が登録され、お客様に発送のお知らせメールが届きます。チェックはこのスマホの中だけに残ります。登録した注文は10分ほどで一覧から消えます。</div>' +
-      '<button class="btn" style="width:100%;font-family:inherit;margin-top:14px" data-unpair="1">このスマホの連携を解除</button>' :
-    '<div class="foot">ティースリーが出す分。蔡さんがアプリで伝票を読むと、10分ほどでここから消えます（伝票番号をもらったときは、ここで代わりに登録もできます）。集荷まで中1〜2日かかるので、受注から3日以上たったものを要確認にしています。「BO・入荷済み」は千葉にBOぶんの在庫が入ったもので、出荷されたか確認が要ります。</div>';
+  h += doneBlock(fin, "cb", packed, sent, trs);
+  h += '<div class="foot">' + planFoot() + (CHIBA ? '梱包したら注文を押す →「伝票を読む」で佐川の伝票番号を読み取り →「送る」でWixに発送が登録され、お客様に発送のお知らせメールが届きます。チェックはこのスマホの中だけに残ります。登録した注文は10分ほどで一覧から消えます。</div>' + CB_UNPAIR :
+    'ティースリーが出す分。蔡さんがアプリで伝票を読むと、10分ほどでここから消えます（伝票番号をもらったときは、ここで代わりに登録もできます）。集荷まで中1〜2日かかるので、受注から3日以上たったものを要確認にしています。「BO・入荷済み」は千葉にBOぶんの在庫が入ったもので、出荷されたか確認が要ります。</div>');
   $("v-cb").innerHTML = h;
 }
+var CB_UNPAIR = '<button class="btn" style="width:100%;font-family:inherit;margin-top:14px" data-unpair="1">このスマホの連携を解除</button>';
 
 /** BO（入荷待ち） */
 function renderBo(){
   var P = shipPlan(), wait = P.wait;
   var late = wait.filter(function(b){ return b.due && daysAgo(b.due) > 0; }).length;
   var h = '<div class="health"><div><div class="l">入荷待ち</div><div class="v num">' + wait.length + '件</div></div><div><div class="l">納期超過</div><div class="v num ' + (late ? 'zn' : 'z0') + '">' + late + '件</div></div><div><div class="l">商品の種類</div><div class="v num" id="bo-kinds"></div></div></div>';
-  if (!wait.length) { $("v-bo").innerHTML = h + '<div class="empty">入荷待ちのBOはありません</div>'; return; }
+  if (!wait.length) { $("v-bo").innerHTML = h + '<div class="empty">入荷待ちのBOはありません</div>'; $("bo-kinds").textContent = "0種"; return; }
+  var mode = boMode || (late ? "late" : "sku");
+  h += '<div class="chips"><button data-bo="late" class="' + (mode === "late" ? 'on' : '') + (late ? ' bad' : '') + '">納期を過ぎた注文<b>' + late + '</b></button><button data-bo="sku" class="' + (mode === "sku" ? 'on' : '') + '">商品ごと</button></div>';
+  if (mode === "late") {
+    h += lateList(wait);
+    $("v-bo").innerHTML = h; $("bo-kinds").textContent = boKinds(wait) + "種"; return;
+  }
   var by = {}, order = [];
   wait.forEach(function(b){ if (!by[b.sku]) { by[b.sku] = []; order.push(b.sku); } by[b.sku].push(b); });
   var firstDue = function(k){ return by[k].map(function(x){ return x.due || "9"; }).sort()[0]; };
@@ -613,7 +666,7 @@ function renderBo(){
   order.forEach(function(sku){
     var rows = by[sku], it = BY[sku], q = rows.reduce(function(a, r){ return a + r.qty; }, 0), st = Math.max(0, shelf(sku)), s = siteOf(sku);
     var anyLate = rows.some(function(r){ return r.due && daysAgo(r.due) > 0; });
-    h += '<div class="bosku' + (anyLate ? ' bad' : '') + '" data-sku="' + esc(sku) + '"><div class="top"><div class="nm">' + esc(rows[0].name) + '<small>' + esc(sku) + (it && it[2] ? ' ・ ' + esc(it[2]) : '') + '</small></div><div class="q"><div class="v num">' + q + '</div><div class="c">待ち</div></div></div>';
+    h += '<div class="bosku' + (anyLate ? ' bad' : '') + '" data-sku="' + esc(sku) + '"><div class="top"><div class="nm">' + esc(cleanName(rows[0].name)) + '<small>' + esc(sku) + (it && it[2] ? ' ・ ' + esc(it[2]) : '') + '</small></div><div class="q"><div class="v num">' + q + '</div><div class="c">待ち</div></div></div>';
     h += '<div class="meta">' + (s ? '<span class="tag ' + (s === "群馬" ? 'gm' : 'cb') + '">' + s + '</span>' : '<span class="tag">マスターに無いSKU</span>') + '<span class="tag">棚 ' + st + '</span><span class="tag ' + (anyLate ? 'ng' : 'wt') + '">最短納期 ' + md(firstDue(sku)) + '</span><span class="tag">' + rows.length + '注文 ▾</span></div>';
     h += '<div class="bolist">';
     rows.forEach(function(r){
@@ -625,6 +678,16 @@ function renderBo(){
   h += '<div class="foot">最短納期が早い商品から並べています。商品をタップすると注文の一覧が開きます。入荷して棚に数が入ると、古い注文から「今日出荷」か「千葉出荷」に移ります。</div>';
   $("v-bo").innerHTML = h;
   $("bo-kinds").textContent = order.length + "種";
+}
+function boKinds(wait){ var k = {}; wait.forEach(function(b){ k[b.sku] = 1; }); return Object.keys(k).length; }
+/** 納期を過ぎた注文を、納期の古い順に1つの一覧で出す */
+function lateList(wait){
+  var L = wait.filter(function(b){ return b.due && daysAgo(b.due) > 0; }).sort(function(a, b){ return a.due === b.due ? (a.d < b.d ? -1 : 1) : (a.due < b.due ? -1 : 1); });
+  if (!L.length) return '<div class="empty">納期を過ぎた注文はありません</div>';
+  return L.map(function(b){
+    return '<div class="row"><span class="q num">×' + b.qty + '</span><div class="t"><span class="no">' + (/^[0-9]+$/.test(b.no) ? '#' : '') + esc(b.no) + '</span><span class="tag ng">' + daysAgo(b.due) + '日超過</span><span>納期 ' + md(b.due) + '</span></div>' +
+      '<div class="n">' + esc(cleanName(b.name)) + '</div><div class="m">' + [b.who ? esc(b.who) + ' 様' : '', md(b.d) + ' 受注', esc(b.sku), siteOf(b.sku)].filter(function(s){ return s; }).map(function(s){ return '<span style="display:inline-block">' + s + '</span>'; }).join(' ・ ') + '</div></div>';
+  }).join("") + '<div class="foot">納期が古い注文から並べています。入荷して棚に数が入ると、古い注文から「今日出荷」か「千葉出荷」に移ります。</div>';
 }
 
 /* ---------- 発送連絡（佐川の伝票番号 → Wixの画面で入力） ---------- */
@@ -672,20 +735,46 @@ var CARR = { sagawa: "佐川急便", jp: "日本郵便" };
 function autoCarrier(lines){ return lines.length && lines.every(function(l){ return /^LPLATE-M6BOLT-/.test(l.sku); }) ? "jp" : "sagawa"; }
 function carrierOf(S){ return S.carrier || autoCarrier(S.x.lines); }
 
+/** 伝票を読むカメラを開く。バーコードが読めたら、そのまま確認へ進む（2026-12-23） */
+function openCam(){
+  var S = SEND;
+  if (!canLive()) { $("cam").value = ""; $("cam").click(); return; }
+  liveScan({ title: "伝票のバーコードを枠に入れてください", pick: pickSagawa, photo: true }).then(function(v){
+    if (!v || SEND !== S) return;
+    S.tracking = v; S.cands = null; S.msg = ""; beep("scan"); saveTracking();
+  });
+}
+/** パソコンでは写真を選ぶ窓が開いてしまうので、スマホのときだけカメラを自動で開く */
+function autoCam(){ return !!window.KagenuiNative || !!(window.matchMedia && matchMedia("(pointer: coarse)").matches); }
+
+/** 発送登録のあと一覧に戻し、注文番号と伝票番号を下に出しておく（×か次の操作まで消えない） */
+function doneBar(html, ng){ var b = $("donebar"); b.className = html ? (ng ? 'on ng' : 'on') : ''; b.innerHTML = html ? '<div><p>' + html + '</p><button aria-label="閉じる">&#215;</button></div>' : ''; }
+function sentBar(S){
+  var o = S.x.o, no = isAmz(o.no) ? 'Amazonの注文' : (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no);
+  doneBar('<b>&#10003; ' + no + (S.amazon ? ' の出荷通知を受け付けました' : S.api ? ' の発送を登録しました' : ' がWixに入っているのを確認しました') + '</b><small>' + CARR[carrierOf(S)] + ' <span class="num">' + fmtTr(S.tracking) + '</span>' + (S.amazon ? ' ・ 2分ほどで反映' : '') + '</small>');
+}
+/** 登録できた注文の終わり方。人の作業が残るもの（Wixへの手入力の預かり・AmazonのBO）だけ、説明を出して止まる */
+function finishSend(S){
+  if (S.queued || (S.x.bo && !CHIBA && isAmz(S.x.o.no))) { S.step = "ok"; renderSend(); return; }
+  closeSend(); sentBar(S);
+}
+
 function openSend(key){
   var P = shipPlan(), x = P.gm.concat(P.cb).filter(function(g){ return g.key === key; })[0];
   if (!x || !getPacked()[key]) return;                    // 梱包チェックが先
   var saved = getTr()[key];
   SEND = { x: x, tracking: saved ? saved.t : "", url: saved ? saved.url : "", carrier: (saved && saved.c) || "", step: saved ? "go" : "in", msg: "" };
+  unlockAudio(); doneBar("");
   renderSend();
   $("sm").classList.remove("hidden");
+  if (SEND.step === "in" && autoCam()) openCam();
 }
 function closeSend(){ SEND = null; $("sm").classList.add("hidden"); }
 
 function renderSend(){
   var S = SEND, o = S.x.o, h = '<div class="smh"><span class="no">' + (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no) + '</span> 発送連絡<button class="smx" data-act="close">&#215;</button></div>';
   h += '<div class="who" style="margin-bottom:8px">' + esc(o.who ? o.who + ' 様' : '') + (o.pref ? ' ・ ' + esc(o.pref) : '') + '</div>';
-  S.x.lines.forEach(function(l){ h += '<div class="cfl on"><span class="num">×' + l.qty + '</span><span>' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + '</span></div>'; });
+  S.x.lines.forEach(function(l){ h += '<div class="cfl on"><span class="num">×' + l.qty + '</span><span>' + esc(cleanName(l.name)) + (l.opt ? '<br><span class="lop">' + esc(l.opt) + '</span>' : '') + '</span></div>'; });
   if (S.step === "in") {
     h += '<div class="lbl2" style="margin-top:12px">' + (carrierOf(S) === "jp" ? 'レターパックの追跡番号（12桁）' : '佐川の伝票番号（貼る前の伝票か、ご依頼主控え）') + '</div>';
     h += '<button class="bigbtn" data-act="cam">&#128247; 伝票を撮影して読み取る</button>';
@@ -728,7 +817,7 @@ function updTr(){
 }
 function runServer(fn, args, ok, msg, onErr){
   var S = SEND; S.step = "busy"; S.msg = msg; renderSend();
-  var ng = function(e){ if (onErr && SEND === S && onErr(e)) return; S.step = "err"; S.back = S.back || "in"; S.msg = (e && e.message) ? e.message : String(e); beep("ng"); if (SEND === S) renderSend(); };
+  var ng = function(e){ if (onErr && SEND === S && onErr(e)) return; S.step = "err"; S.back = S.back || "in"; S.msg = (e && e.message) ? e.message : String(e); beep("ng"); if (SEND === S) renderSend(); else if (S.bgNg) S.bgNg(S.msg); };
   // 返事を待つ間に小窓を閉じても、登録できた記録（送信済み）だけは残す（2026-10-16 #10286）
   if (!MOCK) call(fn, args).then(function(r){ if (SEND === S) ok(r); else if (S.bg) S.bg(r); }, ng);
   else setTimeout(function(){   // ローカル確認用
@@ -744,7 +833,7 @@ function runServer(fn, args, ok, msg, onErr){
 var KM_MANUAL_RE = /fulfiller|送れる明細/i;
 function shipReq(S, dry){ return [{ no: S.x.o.no, skus: S.x.lines.map(function(l){ return l.sku; }), tracking: S.tracking, carrier: S.carrier || "", dry: dry }]; }
 function saveTracking(){
-  var S = SEND; S.back = "in";
+  var S = SEND; S.back = "in"; S.bg = S.bgNg = null;
   runServer("sendShipment", shipReq(S, true), function(r){
     S.preview = (r && r.lines) ? r : null; S.carrier = (r && CARR[r.carrier]) ? r.carrier : carrierOf(S); S.step = "cf"; S.msg = ""; beep("scan"); renderSend();
   }, isAmz(S.x.o.no) ? "Amazonの注文を確認中…" : "Wixの注文を確認中…", function(e){
@@ -756,10 +845,12 @@ function saveTracking(){
 }
 function sendNow(){
   var S = SEND; S.back = "in";
-  S.bg = function(r){ if (r && r.queued && !CHIBA) return; markSent(S, true); };
+  // 返事を待つ間に小窓を閉じたとき: 結果は下の帯で知らせる
+  S.bg = function(r){ if (r && r.queued && !CHIBA) return; S.api = true; S.amazon = !!(r && r.amazonQueued); markSent(S, true); if (!SEND && !(r && r.queued)) sentBar(S); };
+  S.bgNg = function(m){ if (!SEND) doneBar('<b>' + (/^[0-9]+$/.test(S.x.o.no) ? '#' : '') + esc(S.x.o.no) + ' は発送登録できていません</b><small>' + esc(m) + '</small>', true); };
   runServer("sendShipment", shipReq(S, false), function(r){
     if (r && r.queued) { queuedDone(S, r); return; }
-    S.api = true; S.amazon = !!(r && r.amazonQueued); markSent(S, true); S.step = "ok"; renderSend();
+    S.api = true; S.amazon = !!(r && r.amazonQueued); markSent(S, true); finishSend(S);
   }, isAmz(S.x.o.no) ? "Amazonへの出荷通知を受付中…" : "Wixに発送を登録中…", function(e){
     var m = (e && e.message) ? e.message : String(e);
     if (!KM_MANUAL_RE.test(m)) return false;
@@ -782,14 +873,14 @@ function manualSave(S, why){
   runServer("orderStatus", [S.x.o.no], function(r){
     var t = getTr(); t[S.x.key] = { t: S.tracking, url: r.url, c: S.carrier }; lsSet("km_tr", t);
     S.url = r.url; S.msg = why || ""; S.step = (r.trackings || []).indexOf(S.tracking) >= 0 ? "ok" : "go";
-    if (S.step === "ok") markSent(S); else beep("scan");
-    renderSend(); render(); updateBadges();
+    if (S.step === "ok") { markSent(S); finishSend(S); return; }
+    beep("scan"); renderSend(); render(); updateBadges();
   }, "Wixの注文を確認中…");
 }
 function verifyTracking(){
   var S = SEND;
   runServer("orderStatus", [S.x.o.no], function(r){
-    if ((r.trackings || []).indexOf(S.tracking) >= 0) { markSent(S); S.step = "ok"; renderSend(); }
+    if ((r.trackings || []).indexOf(S.tracking) >= 0) { markSent(S); finishSend(S); }
     else { S.step = "go"; S.msg = "まだWixにこの番号が入っていません（Wix側の番号: " + ((r.trackings || []).map(fmtTr).join("、") || "なし") + "）。保存を押したか確認してください。"; beep("ng"); renderSend(); }
   }, "Wixに入ったか確認中…");
 }
@@ -801,7 +892,8 @@ function markSent(S, api){
     call("logManualShipment", [S.x.o.no, S.tracking, S.x.lines.map(function(l){ return l.sku + "×" + l.qty; }).join(" ")]).catch(function(){});
 }
 async function scanTracking(file){
-  SEND.msg = "読み取り中…"; SEND.cands = null; renderSend();
+  var S = SEND;
+  S.msg = "読み取り中…"; S.cands = null; renderSend();
   var img = await loadImage(file), hit = "";
   if ("BarcodeDetector" in window) {
     try { (await new BarcodeDetector().detect(img)).forEach(function(b){ if (!hit) hit = pickSagawa(b.rawValue); }); } catch (e) {}
@@ -810,16 +902,16 @@ async function scanTracking(file){
     var zx = zxReader(false), sizes = [1600, 1000, 2400];
     for (var i = 0; i < sizes.length && !hit; i++) hit = zxTry(zx, toCanvas(img, sizes[i]), pickSagawa);
   }
-  var cands = hit ? [hit] : [];
-  if (!hit) {                                              // バーコードが無い（ご依頼主控えなど）→ 印字の数字を読む
-    if (!SEND) return;
-    SEND.msg = "数字を読み取り中…（初回は10秒ほどかかります）"; renderSend();
-    try { cands = await ocrTracking(img); } catch (e) { cands = []; SEND && (SEND.ocrErr = String(e && e.message || e)); }
-  }
-  if (!SEND) return;
-  if (cands.length === 1) { SEND.tracking = cands[0]; SEND.msg = hit ? "" : "印字から読み取りました。伝票の番号と同じか目で確かめてください。"; beep("scan"); }
-  else if (cands.length > 1) { SEND.cands = cands; SEND.msg = "番号らしい数字が" + cands.length + "つ見つかりました。伝票と同じものを選んでください。"; beep("scan"); }
-  else { beep("ng"); SEND.msg = "伝票番号を読み取れませんでした。番号が大きく・まっすぐ写るように撮り直すか、12桁を手で入力してください。" + (SEND.ocrErr ? "（" + SEND.ocrErr + "）" : ""); }
+  if (SEND !== S) return;
+  if (hit) { S.tracking = hit; S.msg = ""; beep("scan"); saveTracking(); return; }   // バーコードが読めたら確認へ
+  // バーコードが無い（ご依頼主控えなど）→ 印字の数字を読む。読み間違いがあるので、目で確かめてから「確認へ」を押す
+  S.msg = "数字を読み取り中…（初回は10秒ほどかかります）"; renderSend();
+  var cands = [];
+  try { cands = await ocrTracking(img); } catch (e) { S.ocrErr = String(e && e.message || e); }
+  if (SEND !== S) return;
+  if (cands.length === 1) { S.tracking = cands[0]; S.msg = "印字から読み取りました。伝票の番号と同じか目で確かめてください。"; beep("scan"); }
+  else if (cands.length > 1) { S.cands = cands; S.msg = "番号らしい数字が" + cands.length + "つ見つかりました。伝票と同じものを選んでください。"; beep("scan"); }
+  else { beep("ng"); S.msg = "伝票番号を読み取れませんでした。番号が大きく・まっすぐ写るように撮り直すか、12桁を手で入力してください。" + (S.ocrErr ? "（" + S.ocrErr + "）" : ""); }
   renderSend();
 }
 
@@ -892,15 +984,15 @@ function printLabels(btn){
   var list = (cb ? P.cb : P.gm).filter(function(x){ return !sent[x.key] && !isAmz(x.o.no); });   // Amazonの宛先はセラーセントラルで（ここでは取れない）
   if (!list.length) { alert("印刷する注文がありません（Amazonの注文の宛先はセラーセントラルの注文詳細で確認してください）"); return; }
   var nos = list.map(function(x){ return x.o.no; }).filter(function(n){ return /^[0-9]+$/.test(n); });
-  btn.disabled = true; btn.textContent = "Wixから宛先を取得中…";
+  var label = btn.textContent; btn.disabled = true; btn.textContent = "宛先を取得中…";
   var done = function(labels){
-    btn.disabled = false; btn.textContent = "伝票用リストを印刷";
+    btn.disabled = false; btn.textContent = label;
     var by = {};
     (labels || []).forEach(function(l){ by[l.no] = l; });
     $("print").innerHTML = printHtml(list, by, cb ? "千葉" : "群馬");
     setTimeout(function(){ window.print(); }, 300);
   };
-  var fail = function(e){ btn.disabled = false; btn.textContent = "伝票用リストを印刷"; alert("宛先を取得できませんでした: " + (e && e.message ? e.message : e)); };
+  var fail = function(e){ btn.disabled = false; btn.textContent = label; alert("宛先を取得できませんでした: " + (e && e.message ? e.message : e)); };
   if (!MOCK) call("getShipLabels", [nos]).then(done, fail);
   else done(list.map(function(x){ return { no: x.o.no, name: x.o.who, phone: "090-0000-0000", zip: "100-0001", addr: x.o.pref + "テスト市1-2-3", addr2: "テストマンション101", ship: x.o.ship, note: "" }; }));
 }
@@ -998,7 +1090,7 @@ function render(){
   if (view === "log") { if (logv === "moves") renderMoves(); else renderSync(); }
 }
 function show(v){
-  view = v;
+  view = v; doneBar("");
   Array.prototype.forEach.call(document.querySelectorAll("#nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-v") === v); });
   Array.prototype.forEach.call(document.querySelectorAll(".view"), function(s){ s.classList.toggle("on", s.id === "v-" + v); });
   window.scrollTo(0, 0);
@@ -1011,6 +1103,7 @@ $("reload").addEventListener("click", load);
 $("v-today").addEventListener("click", function(e){
   var sb = e.target.closest("[data-send]"); if (sb) { openSend(sb.getAttribute("data-send")); return; }
   var pb = e.target.closest("[data-print]"); if (pb) { printLabels(pb); return; }
+  if (e.target.closest("[data-pick]")) { pickOpen = !pickOpen; renderToday(); return; }
   var r = e.target.closest("[data-pk]"); if (!r) return;
   var p = getPacked(), k = r.getAttribute("data-pk"); if (p[k]) delete p[k]; else p[k] = 1; setPacked(p); renderToday(); updateBadges();
 });
@@ -1021,13 +1114,7 @@ $("smbox").addEventListener("click", function(e){
   var b = e.target.closest("[data-act]"); if (!b || !SEND) return;
   var act = b.getAttribute("data-act");
   if (act === "close") closeSend();
-  else if (act === "cam") {
-    if (!canLive()) { $("cam").value = ""; $("cam").click(); return; }
-    liveScan({ title: "伝票のバーコードを枠に入れてください", pick: pickSagawa, photo: true }).then(function(v){
-      if (!v || !SEND) return;
-      SEND.tracking = v; SEND.cands = null; SEND.msg = ""; beep("scan"); renderSend();
-    });
-  }
+  else if (act === "cam") openCam();
   else if (act === "save") saveTracking();
   else if (act === "pick") { SEND.tracking = b.getAttribute("data-v"); SEND.cands = null; SEND.msg = "伝票の番号と同じか目で確かめてください。"; renderSend(); }
   else if (act === "open") { var ok = copyText(SEND.tracking); window.open(SEND.url, "_blank"); SEND.msg = ok ? "" : "コピーできなかったので、番号は手で入れてください: " + fmtTr(SEND.tracking); renderSend(); }
@@ -1050,7 +1137,8 @@ $("v-cb").addEventListener("click", function(e){
   var r = e.target.closest("[data-pk]"); if (!r) return;
   var p = getPacked(), k = r.getAttribute("data-pk"); if (p[k]) delete p[k]; else p[k] = 1; setPacked(p); renderCb(); updateBadges();
 });
-$("v-bo").addEventListener("click", function(e){ var c = e.target.closest(".bosku"); if (c) c.classList.toggle("open"); });
+$("donebar").addEventListener("click", function(e){ if (e.target.closest("button")) doneBar(""); });
+$("v-bo").addEventListener("click", function(e){ var m = e.target.closest("[data-bo]"); if (m) { boMode = m.getAttribute("data-bo"); renderBo(); return; } var c = e.target.closest(".bosku"); if (c) c.classList.toggle("open"); });
 $("logseg").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
   logv = b.getAttribute("data-v"); chipOn("logseg", b);
@@ -1068,7 +1156,8 @@ function unpair(){
   location.reload();
 }
 $("q").addEventListener("input", renderStock);
-$("sum").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; var v = b.getAttribute("data-v"); fil = fil === v ? "all" : v; renderStock(); });
+$("fils").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; fil = b.getAttribute("data-v"); renderStock(); });
+$("slist").addEventListener("click", function(e){ var b = e.target.closest("[data-g]"); if (!b || fil !== "all" || $("q").value.trim()) return; var g = b.getAttribute("data-g"); gOpen[g] = !gOpen[g]; renderStock(); });
 $("cars").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; car = b.getAttribute("data-v"); chipOn("cars", b); renderStock(); });
 $("sites").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; site = b.getAttribute("data-v"); chipOn("sites", b); renderStock(); });
 
