@@ -33,6 +33,10 @@ header{position:sticky;top:0;z-index:5;background:rgba(10,12,16,.93);backdrop-fi
 .brand h1{margin:0;font-family:"Rajdhani";font-weight:700;font-size:19px;letter-spacing:.12em;white-space:nowrap}
 .brand h1 small{font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--sub);margin-left:6px}
 .stamp{margin-left:auto;text-align:right;font-size:10px;white-space:nowrap;color:var(--sub);line-height:1.4}
+.stamp .lt{color:var(--neg);font-weight:700}
+.alert.stop{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.45)}
+.carr{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px;font-size:15px}
+.carr button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:10px;min-height:40px;padding:0 14px;font-family:inherit;font-size:13px}
 .stamp .ld{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:0}
 .reload{background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;width:32px;height:32px;font-size:16px;margin-left:8px;flex:none}
 .reload.spin{animation:sp 1s linear infinite}
@@ -314,7 +318,7 @@ function isBad(st){ return /error|fail|exception|no_shukkamoto|エラー|失敗/
 var LOADED_AT = 0;
 function load(){
   $("reload").classList.add("spin");
-  var done = function(d){ D = d; $("reload").classList.remove("spin"); $("loading").style.display = "none"; init(); };
+  var done = function(d){ if (!d.at) d.at = Date.now(); D = d; $("reload").classList.remove("spin"); $("loading").style.display = "none"; init(); };
   var fail = function(e){
     $("reload").classList.remove("spin"); $("loading").style.display = "none";
     if (e && e.auth) { showPair("合言葉が無効になっています。連携をやり直してください。"); return; }
@@ -324,9 +328,36 @@ function load(){
     $("err").textContent = "読み込みに失敗しました: " + (e && e.message ? e.message : e) + (D && last ? "（前回 " + D.now.slice(5) + " のデータを表示中）" : "");
   };
   if (MOCK) fetch("mock.json").then(function(r){ return r.json(); }).then(done).catch(fail);
-  else call("getData").then(function(d){ if (!GAS) { try { localStorage.setItem("km_last", JSON.stringify(d)); } catch (e) {} } done(d); }, fail);
+  else call("getData").then(function(d){ d.at = Date.now(); if (!GAS) { try { localStorage.setItem("km_last", JSON.stringify(d)); } catch (e) {} } done(d); }, fail);
   LOADED_AT = Date.now();
 }
+
+/* ---------- Wixの注文をいつ取りに行けたか（2026-12-23） ----------
+ * planAt は本体が10分おきに Wix を見に行って成功した時刻。止まると古いままになる。
+ * 以前の「最終同期」は在庫が最後に動いた時刻で、止まっても気づけなかった。 */
+var PLAN_LATE_MIN = 30;
+/** "yyyy-MM-dd HH:mm" か "M/d HH:mm"（年は D.now から補う）→ 日本時間のミリ秒 */
+function jst(s){
+  var m = /^(?:([0-9]{4})-)?([0-9]{1,2})[-\/]([0-9]{1,2}) ([0-9]{1,2}):([0-9]{2})$/.exec(String(s || ""));
+  if (!m) return null;
+  var at = function(y){ return Date.UTC(y, m[2] - 1, +m[3], m[4] - 9, +m[5]); };
+  if (m[1]) return at(+m[1]);
+  var y = +D.now.slice(0, 4), t = at(y);
+  return t - jst(D.now) > 86400000 ? at(y - 1) : t;       // 年明けに読む12月の時刻
+}
+/** 表示したデータを作った時点で、取り込みが何分あいていたか（サーバーの時刻どうしで比べる） */
+function planLag(){ var a = jst(D.planAt); return a == null ? null : Math.max(0, Math.round((jst(D.now) - a) / 60000)); }
+function planStopped(){ var l = planLag(); return l != null && l >= PLAN_LATE_MIN; }
+function agoMin(n){ return n < 1 ? "たった今" : n < 60 ? n + "分前" : n < 1440 ? Math.floor(n / 60) + "時間前" : Math.floor(n / 1440) + "日前"; }
+function badSyncN(){ return D.sync.slice(-20).filter(function(r){ return isBad(r[2]); }).length; }
+function drawStamp(){
+  if (!D) return;
+  var lag = planLag(), late = planStopped();
+  var min = lag == null ? null : lag + Math.max(0, Math.floor((Date.now() - (D.at || jst(D.now))) / 60000));
+  $("stamp").innerHTML = '<span class="ld" style="background:' + (lag == null || late || badSyncN() ? 'var(--neg)' : 'var(--ok)') + '"></span>' +
+    '<span class="' + (late ? 'lt' : '') + '">' + (min == null ? 'Wix取得 不明' : agoMin(min) + 'に取得') + '</span><br>表示 ' + esc(D.now.slice(5).replace("-", "/"));
+}
+setInterval(drawStamp, 60000);
 
 function init(){
   $("err").style.display = "none";
@@ -337,10 +368,8 @@ function init(){
   BY = {}; UN = {};
   D.items.forEach(function(r){ BY[r[0]] = r; });
   D.unshipped.forEach(function(r){ UN[r[0]] = r; });
-  var last = D.sync.length ? D.sync[D.sync.length - 1][0] : "—";
-  var badSync = D.sync.slice(-20).filter(function(r){ return isBad(r[2]); }).length;
-  $("stamp").innerHTML = CHIBA ? 'Wix取得 ' + esc(D.planAt || "—") + '<br>表示 ' + esc(D.now.slice(5).replace("-", "/")) :
-    '<span class="ld" style="background:' + (badSync ? 'var(--neg)' : 'var(--ok)') + '"></span>最終同期 ' + esc(last) + '<br>表示 ' + esc(D.now.slice(5).replace("-", "/"));
+  var badSync = badSyncN();
+  drawStamp();
   // 車種チップ（マスターの並び順）
   var cars = [], seen = {};
   D.items.forEach(function(r){ if (r[2] && !seen[r[2]]) { seen[r[2]] = 1; cars.push(r[2]); } });
@@ -477,7 +506,10 @@ function oHead(o, extra){
     '<div class="who">' + [o.who ? esc(o.who) + ' 様' : '', esc(o.ship || '')].filter(function(s){ return s; }).join(' ・ ') + '</div>';
 }
 function oLine(l){ return '<div class="ln"><span class="lq">×' + l.qty + '</span><span class="lnm">' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + '<span class="lsk">' + esc(l.sku) + (l.done ? ' ・ 発送済み ' + l.done : '') + '</span></span></div>'; }
-function stampNote(){ return D.planAt ? '<div class="foot" style="margin:0 2px 10px">Wixの未発送（支払い済み）を ' + esc(D.planAt) + ' に取得。10分おきに更新されます。</div>' : '<div class="alert">出荷予定シートがまだありません。カゲヌイ本体の次の10分バッチで作られます。</div>'; }
+function stampNote(){
+  if (planStopped()) return '<div class="alert stop"><b>Wixからの取り込みが ' + esc(D.planAt) + ' から止まっています。</b><br>そのあとの注文がこの一覧に出ていないかもしれません。' + (CHIBA ? '鈴木さんに知らせてください。' : 'Wixの注文画面も見て確かめてください。') + '</div>';
+  return D.planAt ? '<div class="foot" style="margin:0 2px 10px">Wixの未発送（支払い済み）を ' + esc(D.planAt) + ' に取得。10分おきに更新されます。</div>' : '<div class="alert">出荷予定シートがまだありません。カゲヌイ本体の次の10分バッチで作られます。</div>';
+}
 
 /** 今日出荷（群馬から自分で出すもの） */
 function renderToday(){
@@ -501,7 +533,7 @@ function renderToday(){
   h += '<div class="sec">注文（タップで梱包済み → 伝票を読む → 発送登録）</div>';
   P.gm.forEach(function(x){ h += ordCard(x, "gm", packed, sent, trs); });
   h += unknownBlock(P);
-  h += '<div class="foot">チェックはこのスマホの中だけに残ります（日付が変わるとリセット）。お客様への発送連絡はWixで追跡番号を入れたときに飛びます。' + (P.shippedPartial ? '一部発送済みの注文で先に出た明細 ' + P.shippedPartial + '件は除いています（' + (/発送記録OK/.test(D.planState || "") ? 'Wixの発送記録で確認' : '発送記録が取れなかったので推定') + '）。' : '') + '</div>';
+  h += '<div class="foot">チェックはこのスマホの中だけに残ります（日付が変わるとリセット）。「伝票を読む」→「送る」を押すと、お客様に発送のお知らせが届きます。' + (P.shippedPartial ? '一部発送済みの注文で先に出た明細 ' + P.shippedPartial + '件は除いています（' + (/発送記録OK/.test(D.planState || "") ? 'Wixの発送記録で確認' : '発送記録が取れなかったので推定') + '）。' : '') + '</div>';
   $("v-today").innerHTML = h;
 }
 /** 蔡さん用: 群馬から出す注文を見るだけ（チェック・伝票読取・印刷なし） */
@@ -520,11 +552,16 @@ function ordCard(x, cls, packed, sent, trs, extra){
   var on = !!(packed[x.key] || sent[x.key]);
   return '<div class="ord ' + (x.bo ? 'bo' : cls) + (sent[x.key] ? ' done' : on ? ' packed' : '') + '" data-pk="' + esc(x.key) + '"><span class="ck">' + (on ? '&#10003;' : '') + '</span>' +
     oHead(x.o, (x.bo ? '<span class="tag bo">BO・入荷済み</span>' : '') + (extra || '')) + x.lines.map(oLine).join("") +
-    (x.bo && !CHIBA ? '<div class="foot" style="margin:6px 0 0">出したら入出庫ログに「出荷（BO消込）」を入れる</div>' : '') +
+    (x.bo && !CHIBA ? '<div class="foot" style="margin:6px 0 0">' + boNote(x.o.no) + '</div>' : '') +
     '<div class="sendrow">' + (sent[x.key] ? '<span class="tag ok">発送連絡済み ' + fmtTr(sent[x.key]) + '</span>' :
       !packed[x.key] ? '<button class="sendbtn" disabled>伝票を読む（梱包チェック後に押せます）</button>' :
       trs[x.key] ? '<span class="tag wt" style="margin-right:auto;align-self:center">番号 ' + fmtTr(trs[x.key].t) + '</span><button class="sendbtn" data-send="' + esc(x.key) + '">Wixで入力</button>' :
       '<button class="sendbtn" data-send="' + esc(x.key) + '">伝票を読む</button>') + '</div></div>';
+}
+/** BOの消込の案内。Wixの注文は発送記録を見て本体（bo_auto.gs）が入出庫ログに入れる。Amazonの注文だけは今も手で入れる（2026-12-23） */
+function boNote(no){
+  return isAmz(no) ? 'Amazonの注文は、出したら入出庫ログに「出荷（BO消込）」を入れる' :
+    'BOの消込は、発送を登録すると10分ほどで自動で入ります（入出庫ログに手で入れなくて大丈夫です）';
 }
 function unknownBlock(P){
   if (!P.unknown.length) return "";
@@ -630,11 +667,16 @@ function copyText(t){
   return ok;
 }
 
+/* 運送会社（2026-12-23）。登録に使う方を確認画面に出し、違えば切り替える。決め方の本体はサーバーの kmCarrier_ */
+var CARR = { sagawa: "佐川急便", jp: "日本郵便" };
+function autoCarrier(lines){ return lines.length && lines.every(function(l){ return /^LPLATE-M6BOLT-/.test(l.sku); }) ? "jp" : "sagawa"; }
+function carrierOf(S){ return S.carrier || autoCarrier(S.x.lines); }
+
 function openSend(key){
   var P = shipPlan(), x = P.gm.concat(P.cb).filter(function(g){ return g.key === key; })[0];
   if (!x || !getPacked()[key]) return;                    // 梱包チェックが先
   var saved = getTr()[key];
-  SEND = { x: x, tracking: saved ? saved.t : "", url: saved ? saved.url : "", step: saved ? "go" : "in", msg: "" };
+  SEND = { x: x, tracking: saved ? saved.t : "", url: saved ? saved.url : "", carrier: (saved && saved.c) || "", step: saved ? "go" : "in", msg: "" };
   renderSend();
   $("sm").classList.remove("hidden");
 }
@@ -645,7 +687,7 @@ function renderSend(){
   h += '<div class="who" style="margin-bottom:8px">' + esc(o.who ? o.who + ' 様' : '') + (o.pref ? ' ・ ' + esc(o.pref) : '') + '</div>';
   S.x.lines.forEach(function(l){ h += '<div class="cfl on"><span class="num">×' + l.qty + '</span><span>' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + '</span></div>'; });
   if (S.step === "in") {
-    h += '<div class="lbl2" style="margin-top:12px">佐川の伝票番号（貼る前の伝票か、ご依頼主控え）</div>';
+    h += '<div class="lbl2" style="margin-top:12px">' + (carrierOf(S) === "jp" ? 'レターパックの追跡番号（12桁）' : '佐川の伝票番号（貼る前の伝票か、ご依頼主控え）') + '</div>';
     h += '<button class="bigbtn" data-act="cam">&#128247; 伝票を撮影して読み取る</button>';
     h += '<input class="trin" id="trin" inputmode="numeric" autocomplete="off" placeholder="または12桁を入力" value="' + esc(fmtTr(S.tracking)) + '">';
     h += '<div class="trst" id="trst"></div>';
@@ -655,14 +697,15 @@ function renderSend(){
   } else if (S.step === "busy") {
     h += '<div class="empty">' + esc(S.msg || "Wixに確認中…") + '</div>';
   } else if (S.step === "go") {
-    h += '<div class="trbig num">' + fmtTr(S.tracking) + '</div><div class="foot" style="margin:0 0 6px;text-align:center">佐川急便 ・ 番号は保存済み（お客様にはまだ何も届いていません）</div>';
+    h += '<div class="trbig num">' + fmtTr(S.tracking) + '</div><div class="foot" style="margin:0 0 6px;text-align:center">' + CARR[carrierOf(S)] + ' ・ 番号は保存済み（お客様にはまだ何も届いていません）</div>';
     h += '<button class="bigbtn" data-act="open">&#9312; 番号をコピーしてWixの注文を開く</button>';
-    h += '<div class="foot" style="margin:8px 2px">Wixで「追跡番号を追加」→ 番号欄に貼り付け → 配送業者「佐川急便」→ 適用。終わったらこの画面に戻って②を押す。</div>';
+    h += '<div class="foot" style="margin:8px 2px">Wixで「追跡番号を追加」→ 番号欄に貼り付け → 配送業者「' + CARR[carrierOf(S)] + '」→ 適用。終わったらこの画面に戻って②を押す。</div>';
     if (S.msg) h += '<div class="smmsg">' + esc(S.msg) + '</div>';
     h += '<div class="smbtns"><button data-act="redo">番号を読み直す</button><button class="pri" data-act="verify">&#9313; 入れたので確認</button></div>';
   } else if (S.step === "cf") {
     var pv = S.preview;
-    h += '<div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div><div class="who" style="text-align:center;margin-bottom:8px">' + (isAmz(o.no) ? 'Amazon ・ この明細を出荷済みにします' : '佐川急便 ・ この明細を発送済みにします') + '</div>';
+    h += '<div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div><div class="carr"><b>' + CARR[carrierOf(S)] + '</b><button data-act="carrier">' + CARR[carrierOf(S) === "jp" ? "sagawa" : "jp"] + 'に変える</button></div>' +
+      '<div class="who" style="text-align:center;margin-bottom:8px">' + (isAmz(o.no) ? 'Amazon ・ この明細を出荷済みにします' : 'この明細を発送済みにします') + '</div>';
     if (pv) pv.lines.forEach(function(l){ h += '<div class="cfl' + (l.send ? ' on' : '') + '"><span class="num">×' + (l.send ? l.remain : 0) + '</span><span>' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + (l.send ? '' : '（今回は送らない）') + '</span></div>'; });
     h += '<div class="who" style="margin:8px 0">' + (isAmz(o.no) ? '「送る」を押すと2分ほどでAmazonに出荷通知が入り、お客様にAmazonから発送のお知らせが届きます。' : '「送る」を押すとWixに発送が登録され、お客様に発送のお知らせが届きます（Wixのメール設定どおり）。') + '</div>';
     h += '<div class="smbtns"><button data-act="back">戻る</button><button class="pri" data-act="send">送る</button></div>';
@@ -670,7 +713,7 @@ function renderSend(){
     h += '<div class="okbig">&#10003;</div><div style="text-align:center;font-size:14px">' + (S.amazon ? 'Amazonへの出荷通知を受け付けました' : S.queued ? '伝票番号を受け付けました' : S.api ? 'Wixに発送を登録しました' : 'Wixに入っているのを確認しました') + '</div><div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div>';
     if (S.amazon) h += '<div class="foot" style="text-align:center;margin:4px 0 0">2分ほどでAmazonに反映されます。うまく入らなかったときは鈴木さんにメールが届きます。作業はこれで完了です。</div>';
     if (S.queued) h += '<div class="foot" style="text-align:center;margin:4px 0 0">この注文はWixへの登録を鈴木さんが行います（お客様への発送メールはそのときに届きます）。作業はこれで完了です。</div>';
-    if (S.x.bo && !CHIBA) h += '<div class="warn">BOの出荷です。入出庫ログに「出荷（BO消込）」を入れてください。</div>';
+    if (S.x.bo && !CHIBA) h += isAmz(o.no) ? '<div class="warn">AmazonのBOの出荷です。入出庫ログに「出荷（BO消込）」を入れてください。</div>' : '<div class="foot" style="text-align:center;margin:8px 0 0">' + boNote(o.no) + '</div>';
     h += '<div class="smbtns"><button class="pri" data-act="close">閉じる</button></div>';
   } else if (S.step === "err") {
     h += '<div class="smmsg">' + esc(S.msg) + '</div><div class="smbtns"><button data-act="close">閉じる</button><button class="pri" data-act="back">戻る</button></div>';
@@ -680,7 +723,7 @@ function renderSend(){
 }
 function updTr(){
   var n = SEND.tracking, ok = sagawaOk(n);
-  $("trst").innerHTML = !n ? '' : ok ? '<span style="color:var(--ok)">&#10003; 佐川の番号として正しい形です</span>' : '<span style="color:var(--neg)">' + (n.length !== 12 ? '12桁ではありません（' + n.length + '桁）' : '検査数字が合いません。読み間違いの可能性があります') + '</span>';
+  $("trst").innerHTML = !n ? '' : ok ? '<span style="color:var(--ok)">&#10003; 番号として正しい形です</span>' : '<span style="color:var(--neg)">' + (n.length !== 12 ? '12桁ではありません（' + n.length + '桁）' : '検査数字が合いません。読み間違いの可能性があります') + '</span>';
   $("toCf").disabled = !ok;
 }
 function runServer(fn, args, ok, msg, onErr){
@@ -699,11 +742,11 @@ function runServer(fn, args, ok, msg, onErr){
  * → そのときとSKU違いのときは、従来の「番号を保存 → Wix画面で手入力 → 確認」に自動で切り替える。
  */
 var KM_MANUAL_RE = /fulfiller|送れる明細/i;
-function shipReq(S, dry){ return [{ no: S.x.o.no, skus: S.x.lines.map(function(l){ return l.sku; }), tracking: S.tracking, dry: dry }]; }
+function shipReq(S, dry){ return [{ no: S.x.o.no, skus: S.x.lines.map(function(l){ return l.sku; }), tracking: S.tracking, carrier: S.carrier || "", dry: dry }]; }
 function saveTracking(){
   var S = SEND; S.back = "in";
   runServer("sendShipment", shipReq(S, true), function(r){
-    S.preview = (r && r.lines) ? r : null; S.step = "cf"; S.msg = ""; beep("scan"); renderSend();
+    S.preview = (r && r.lines) ? r : null; S.carrier = (r && CARR[r.carrier]) ? r.carrier : carrierOf(S); S.step = "cf"; S.msg = ""; beep("scan"); renderSend();
   }, isAmz(S.x.o.no) ? "Amazonの注文を確認中…" : "Wixの注文を確認中…", function(e){
     var m = (e && e.message) ? e.message : String(e);
     if (!KM_MANUAL_RE.test(m)) return false;
@@ -731,13 +774,13 @@ function sendNow(){
  */
 function queuedDone(S, r){
   if (CHIBA) { S.queued = true; markSent(S, true); S.step = "ok"; renderSend(); return; }
-  var t = getTr(); t[S.x.key] = { t: S.tracking, url: r.url }; lsSet("km_tr", t);
+  var t = getTr(); t[S.x.key] = { t: S.tracking, url: r.url, c: S.carrier }; lsSet("km_tr", t);
   S.url = r.url; S.step = "go"; S.msg = "この注文は切替前の注文なのでWixの画面で入力してください（番号は預かり済み）。"; beep("scan"); renderSend(); render(); updateBadges();
 }
 /** 番号を保存（その注文のWix画面URLも一緒に取っておく）＝手入力の流れ */
 function manualSave(S, why){
   runServer("orderStatus", [S.x.o.no], function(r){
-    var t = getTr(); t[S.x.key] = { t: S.tracking, url: r.url }; lsSet("km_tr", t);
+    var t = getTr(); t[S.x.key] = { t: S.tracking, url: r.url, c: S.carrier }; lsSet("km_tr", t);
     S.url = r.url; S.msg = why || ""; S.step = (r.trackings || []).indexOf(S.tracking) >= 0 ? "ok" : "go";
     if (S.step === "ok") markSent(S); else beep("scan");
     renderSend(); render(); updateBadges();
@@ -930,7 +973,7 @@ function renderMoves(){
 function renderSync(){
   var rows = D.sync.slice().reverse();
   var bad = rows.filter(function(r){ return isBad(r[2]); });
-  var h = '<div class="health"><div><div class="l">最終同期</div><div class="v num">' + esc(rows.length ? rows[0][0] : "—") + '</div></div>';
+  var h = '<div class="health"><div><div class="l">最後に在庫が動いた</div><div class="v num">' + esc(rows.length ? rows[0][0] : "—") + '</div></div>';
   h += '<div><div class="l">直近80件の異常</div><div class="v num ' + (bad.length ? 'zn' : 'z0') + '">' + bad.length + '件</div></div>';
   h += '<div><div class="l">在庫プッシュ成功</div><div class="v num zp">' + rows.filter(function(r){ return r[2] === "wix_push_ok"; }).length + '件</div></div></div>';
   h += '<div class="sec">Wix同期ログ（新しい順）</div>';
@@ -989,6 +1032,7 @@ $("smbox").addEventListener("click", function(e){
   else if (act === "pick") { SEND.tracking = b.getAttribute("data-v"); SEND.cands = null; SEND.msg = "伝票の番号と同じか目で確かめてください。"; renderSend(); }
   else if (act === "open") { var ok = copyText(SEND.tracking); window.open(SEND.url, "_blank"); SEND.msg = ok ? "" : "コピーできなかったので、番号は手で入れてください: " + fmtTr(SEND.tracking); renderSend(); }
   else if (act === "verify") verifyTracking();
+  else if (act === "carrier") { SEND.carrier = carrierOf(SEND) === "jp" ? "sagawa" : "jp"; renderSend(); }
   else if (act === "send") sendNow();
   else if (act === "redo") { SEND.step = "in"; SEND.msg = ""; renderSend(); }
   else if (act === "back") { SEND.step = SEND.url ? "go" : "in"; SEND.msg = ""; renderSend(); }
