@@ -348,7 +348,7 @@ function jst(s){
 /** 表示したデータを作った時点で、取り込みが何分あいていたか（サーバーの時刻どうしで比べる） */
 function planLag(){ var a = jst(D.planAt); return a == null ? null : Math.max(0, Math.round((jst(D.now) - a) / 60000)); }
 function planStopped(){ var l = planLag(); return l != null && l >= PLAN_LATE_MIN; }
-function agoMin(n){ return n < 1 ? "たった今" : n < 60 ? n + "分前" : n < 1440 ? Math.floor(n / 60) + "時間前" : Math.floor(n / 1440) + "日前"; }
+function agoMin(n){ return n < 1 ? "1分以内" : n < 60 ? n + "分前" : n < 1440 ? Math.floor(n / 60) + "時間前" : Math.floor(n / 1440) + "日前"; }
 function badSyncN(){ return D.sync.slice(-20).filter(function(r){ return isBad(r[2]); }).length; }
 function drawStamp(){
   if (!D) return;
