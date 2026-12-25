@@ -226,6 +226,58 @@ header{padding-top:calc(10px + env(safe-area-inset-top))}
 body.chiba #nav button:not([data-v="cb"]):not([data-v="today"]){display:none}
 body.chiba #nav button[data-v="cb"]{order:-1}
 @media(max-width:380px){.brand h1 small{display:none}}
+/* 照会（2026-12-25）: 注文を調べる・商品の詳細 */
+.it[data-item]{cursor:pointer}
+.it[data-item]:active,.lk:active{background:var(--card2)}
+.it .go{flex:none;color:var(--dim);font-size:20px;margin-left:-4px}
+#find{display:flex;align-items:center;justify-content:center;margin-left:4px}
+#find svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+#find+.reload{margin-left:0}
+body.nofind #find{display:none}
+@media(max-width:430px){.brand h1 small{display:none}header .brand{gap:8px}}
+@media(max-width:380px){header .logo{display:none}}
+.ih{display:flex;align-items:flex-start;gap:2px;margin:-6px -8px 4px 0;position:sticky;top:-14px;background:var(--card);z-index:1;padding:4px 0 2px}
+.ih h2{flex:1;min-width:0;margin:9px 0 0;font-size:16px;line-height:1.45;font-weight:700}
+.ih h2 .no{font-family:Rajdhani;font-size:21px}
+.ih button{flex:none;width:44px;height:44px;background:none;border:none;color:var(--sub);font-size:28px;line-height:1}
+.ih button[data-i="back"]{margin-left:-14px}
+.isk{font-size:13px;color:var(--sub);word-break:break-all;margin-bottom:8px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 4px}
+.nums>div{background:var(--card2);border-radius:10px;padding:8px 2px;text-align:center}
+.nums .l{font-size:12px;color:var(--sub)}
+.nums .v{font-size:25px;line-height:1.1;margin-top:2px}
+.lk{display:block;width:100%;min-height:48px;text-align:left;background:none;border:none;border-top:1px solid var(--line);color:var(--tx);font-family:inherit;font-size:14px;line-height:1.5;padding:9px 2px}
+.lk:first-of-type{border-top:none}
+.lk .no{font-family:Rajdhani;font-weight:700;font-size:18px;margin-right:6px}
+.lk .sub{color:var(--sub);font-size:13px}
+.lk .q{float:right;font-family:Rajdhani;font-weight:700;font-size:18px;color:var(--kg);margin-left:8px}
+.lk .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.lg{border-top:1px solid var(--line);padding:8px 2px;font-size:14px;line-height:1.5}
+.lg:first-of-type{border-top:none}
+.lg .sub{color:var(--sub);font-size:13px}
+.lg .how{font-size:13.5px;word-break:break-all}
+.lg.bad{color:var(--neg)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;line-height:1.55;margin:2px 0 0}
+.kv dt{color:var(--sub);font-size:13px;white-space:nowrap}
+.kv dd{margin:0;word-break:break-word;min-width:0}
+.trk{background:var(--card2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.trk .n{font-size:23px;letter-spacing:.04em}
+.trk .bt{display:flex;gap:8px;margin-top:8px}
+.trk .bt>*{flex:1;margin:0;font-family:inherit}
+.fbar{display:flex;gap:8px;margin:4px 0 6px}
+.fbar input{flex:1;min-width:0;margin:0}
+.fbar button{flex:none;background:var(--kg);border:none;color:#0a0c10;border-radius:10px;min-height:46px;padding:0 18px;font-family:inherit;font-weight:700;font-size:15px}
+.fbar button:disabled{opacity:.4}
+.ord.packed.old{border-color:rgba(251,191,36,.55)}
+.ord.packed.old .ck{background:var(--warn);border-color:var(--warn)}
+.mk{font-size:13px;color:var(--sub);margin-top:9px}
+.old .mk{color:var(--warn);font-weight:700}
+.ln .oth{display:block;color:var(--warn);font-size:13px}
+details.mvg{margin-bottom:7px}
+details.mvg>summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;display:flex;gap:8px;align-items:center;min-height:46px}
+details.mvg>summary::-webkit-details-marker{display:none}
+details.mvg>summary em{font-style:normal;margin-left:auto;color:var(--sub);font-size:13px}
+details.mvg[open]>summary{margin-bottom:7px}
 #err{display:none;margin:16px;padding:12px;border-radius:12px;border:1px solid rgba(248,113,113,.4);color:var(--neg);font-size:13px}
 </style>
 </head>
@@ -241,6 +293,7 @@ body.chiba #nav button[data-v="cb"]{order:-1}
     <svg class="logo" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="#5eead4" stroke-width="2.4"/><path d="M8 24 L24 8" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/><path d="M11 13h4M17 19h4" stroke="#5eead4" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
     <h1>KAGENUI<small>MOBILE</small></h1>
     <div class="stamp" id="stamp"></div>
+    <button class="reload" id="find" aria-label="注文を調べる"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg></button>
     <button class="reload" id="reload" aria-label="再読み込み">&#8635;</button>
   </div>
 </header>
@@ -261,9 +314,10 @@ body.chiba #nav button[data-v="cb"]{order:-1}
     <div id="slist"></div>
   </section>
   <section class="view" id="v-log">
-    <div class="chips" id="logseg"><button data-v="moves" class="on">入出庫</button><button data-v="sync">Wix同期</button></div>
+    <div class="chips" id="logseg"><button data-v="moves" class="on">入出庫</button><button data-v="sync">Wixとの連携</button><button data-v="set">設定</button></div>
     <div id="v-moves"></div>
     <div id="v-sync" style="display:none"></div>
+    <div id="v-set" style="display:none"></div>
   </section>
 </main>
 
@@ -277,6 +331,7 @@ body.chiba #nav button[data-v="cb"]{order:-1}
 
 <div id="donebar" role="status"></div>
 <div id="print"></div>
+<div class="sm hidden" id="im"><div class="smbox" id="imbox"></div></div>
 <div class="sm hidden" id="sm"><div class="smbox" id="smbox"></div></div>
 <input type="file" id="cam" accept="image/*" capture="environment" style="display:none">
 <div id="pair"></div>
@@ -307,10 +362,14 @@ var MOCK = !GAS && LOCAL && !apiKey();
 function call(fn, args){
   args = args || [];
   if (GAS) return new Promise(function(ok, ng){ var r = google.script.run.withSuccessHandler(ok).withFailureHandler(ng); r[fn].apply(r, args); });
-  return fetch(API_URL, { method: "POST", body: JSON.stringify({ k: apiKey(), fn: fn, args: args }) })
-    .catch(function(){ throw new Error("通信できませんでした（電波を確認してください）"); })
-    .then(function(r){ return r.json(); })
-    .then(function(j){
+  var ab = window.AbortController ? new AbortController() : null, tm = ab && setTimeout(function(){ ab.abort(); }, 60000);   // 60秒返事が無ければ切れたとみなす
+  var cut = function(m){ clearTimeout(tm); var e = new Error(m); e.net = true; throw e; };                                  // net＝サーバーに届いたか分からない失敗
+  return fetch(API_URL, { method: "POST", body: JSON.stringify({ k: apiKey(), fn: fn, args: args }), signal: ab ? ab.signal : undefined })
+    .then(function(r){ return r.text(); })
+    .catch(function(){ cut("通信できませんでした（電波を確認してください）"); })
+    .then(function(t){
+      clearTimeout(tm);
+      var j; try { j = JSON.parse(t); } catch (x) { cut("Googleの調子が悪いようです。少し待ってからもう一度押してください"); }
       if (j.ok) return j.data;
       var e = new Error(j.error || "サーバーでエラーが起きました"); if (j.auth === false) e.auth = true; throw e;
     });
@@ -334,13 +393,14 @@ function siteTag(s){
   return '<span class="tag">' + esc(s) + '</span>';
 }
 function zc(j){ return j == null ? "z0" : j < 0 ? "zn" : j === 0 ? "z0" : j <= 2 ? "zl" : "zp"; }
-function isBad(st){ return /error|fail|exception|no_shukkamoto|エラー|失敗/i.test(st) && st !== "wix_push_sku_not_found"; }
+function isBad(st){ return /error|fail|exception|no_shukkamoto|sku_not_found|interrupted|stopped|エラー|失敗/i.test(st) && st !== "wix_push_sku_not_found"; }
+function badRow(r){ return isBad(r[2]) || (r[2] === "verify" && / NG/.test(r[4])); }
 
 /* ---------- 読み込み ---------- */
 var LOADED_AT = 0;
 function load(){
   $("reload").classList.add("spin");
-  var done = function(d){ if (!d.at) d.at = Date.now(); D = d; $("reload").classList.remove("spin"); $("loading").style.display = "none"; init(); };
+  var done = function(d){ if (!d.at) d.at = Date.now(); D = d; $("reload").classList.remove("spin"); $("loading").style.display = "none"; pkLoad(); init(); };
   var fail = function(e){
     $("reload").classList.remove("spin"); $("loading").style.display = "none";
     if (e && e.auth) { showPair("合言葉が無効になっています。連携をやり直してください。"); return; }
@@ -355,7 +415,7 @@ function load(){
 }
 
 /* ---------- Wixの注文をいつ取りに行けたか（2026-12-23） ----------
- * planAt は本体が10分おきに Wix を見に行って成功した時刻。止まると古いままになる。
+ * planAt は本体が5分おきに Wix を見に行って成功した時刻。止まると古いままになる。
  * 以前の「最終同期」は在庫が最後に動いた時刻で、止まっても気づけなかった。 */
 var PLAN_LATE_MIN = 30;
 /** "yyyy-MM-dd HH:mm" か "M/d HH:mm"（年は D.now から補う）→ 日本時間のミリ秒 */
@@ -371,7 +431,13 @@ function jst(s){
 function planLag(){ var a = jst(D.planAt); return a == null ? null : Math.max(0, Math.round((jst(D.now) - a) / 60000)); }
 function planStopped(){ var l = planLag(); return l != null && l >= PLAN_LATE_MIN; }
 function agoMin(n){ return n < 1 ? "1分以内" : n < 60 ? n + "分前" : n < 1440 ? Math.floor(n / 60) + "時間前" : Math.floor(n / 1440) + "日前"; }
-function badSyncN(){ return D.sync.slice(-20).filter(function(r){ return isBad(r[2]); }).length; }
+/** 連携の記録（時刻は「M/d HH:mm」）が、この1日のものか */
+function inDay(r){
+  var m = /^([0-9]+)\/([0-9]+) ([0-9]+):([0-9]+)$/.exec(r[0]), n = jst(D.now); if (!m || n == null) return false;
+  var y = +D.now.slice(0, 4), t = Date.UTC(y, m[1] - 1, +m[2], m[3] - 9, +m[4]); if (t - n > 86400000) t = Date.UTC(y - 1, m[1] - 1, +m[2], m[3] - 9, +m[4]);
+  return n - t < 86400000;
+}
+function badSyncN(){ return D.sync.filter(function(r){ return badRow(r) && inDay(r); }).length; }   // この1日の失敗
 function drawStamp(){
   if (!D) return;
   var lag = planLag(), late = planStopped();
@@ -385,6 +451,7 @@ function init(){
   $("err").style.display = "none";
   CHIBA = D.role === "chiba";
   document.body.classList.toggle("chiba", CHIBA);
+  document.body.classList.toggle("nofind", !canInfo());
   $("l-today").textContent = CHIBA ? "群馬出荷" : "今日出荷";
   if (CHIBA && view !== "cb") { view = "cb"; show("cb"); }
   BY = {}; UN = {};
@@ -401,13 +468,15 @@ function init(){
   updateBadges();
   badge("b-log", pending().length + badSync);
   render();
+  if (INFO.length && curInfo().kind === "item") drawInfo();   // 開いている商品の数も新しくする
 }
 function updateBadges(){
   var P = shipPlan(), packed = getPacked();
-  var sent = getSent();
-  badge("b-today", CHIBA ? 0 : P.gm.filter(function(x){ return !packed[x.key] && !sent[x.key]; }).length);
-  badge("b-cb", CHIBA ? P.cb.filter(function(x){ return !packed[x.key] && !sent[x.key]; }).length :
-    P.cb.filter(function(x){ return x.bo || daysAgo(String(x.o.d).slice(0, 10)) >= 3; }).length);
+  var sent = sentMap(P);
+  var yet = function(x){ return !sent[x.key] && (!packed[x.key] || oldMark(packed[x.key])); };
+  badge("b-today", CHIBA ? 0 : P.gm.filter(yet).length);
+  badge("b-cb", CHIBA ? P.cb.filter(yet).length :
+    P.cb.filter(function(x){ return !sent[x.key] && (x.bo || daysAgo(String(x.o.d).slice(0, 10)) >= 3); }).length);
   badge("b-bo", P.wait.filter(function(b){ return b.due && daysAgo(b.due) > 0; }).length);
 }
 function badge(id, n){ var b = $(id); b.style.display = n ? "" : "none"; b.textContent = n > 99 ? "99+" : n; }
@@ -441,17 +510,17 @@ function renderStock(){
     h += '<button class="gh" data-g="' + g + '" aria-expanded="' + open + '">' + name + '<i>' + rows.length + '品目</i>' + (narrow ? '' : '<em>' + (open ? '閉じる ▴' : '開く ▾') + '</em>') + '</button>';
     if (open) h += rows.map(stockRow).join("");
   });
-  h += '<div class="foot">左の色は出荷担当（青＝千葉・橙＝群馬）。出荷可能＝千葉＋群馬−BO で、Wixに出ている数。マイナスはBOが在庫を上回っている状態。数の修正は MIKURA か入出庫ログから。</div>';
+  h += '<div class="foot">' + (canInfo() ? '商品を押すと、注文と数の動きが見られます。' : '') + '左の色は出荷担当（青＝千葉・橙＝群馬）。出荷可能＝千葉＋群馬−BO で、Wixに出ている数。マイナスはBOが在庫を上回っている状態。数の修正は MIKURA か入出庫ログから。</div>';
   $("slist").innerHTML = h;
 }
 function stockRow(r){
   var j = r[8], u = UN[r[0]], cls = r[3].indexOf("千葉") >= 0 ? " cb" : r[3].indexOf("群馬") >= 0 ? " gm" : "";
-  var h = '<div class="it' + cls + '"><div class="l"><div class="nm">' + esc(cleanName(r[1]) || r[0]) + '</div>';
+  var h = '<div class="it' + cls + '"' + (canInfo() ? ' data-item="' + esc(r[0]) + '" role="button" tabindex="0"' : '') + '><div class="l"><div class="nm">' + esc(cleanName(r[1]) || r[0]) + '</div>';
   h += '<div class="sk">' + esc(r[0]) + (r[2] ? ' ・ ' + esc(r[2]) : '') + '</div>';
   h += '<div class="st"><span class="cbx">千葉<b>' + r[4] + '</b></span><span class="gmx">群馬<b>' + r[5] + '</b></span>';
   if (r[7] > 0) h += '<span class="bo">BO<b>' + r[7] + '</b></span>';
   if (u) h += '<span class="un">未出荷<b>' + u[1] + '</b></span>';
-  return h + '</div></div><div class="r"><div class="v num ' + zc(j) + '">' + (j == null ? '—' : j) + '</div><div class="c">出荷可能</div></div></div>';
+  return h + '</div></div><div class="r"><div class="v num ' + zc(j) + '">' + (j == null ? '—' : j) + '</div><div class="c">出荷可能</div></div>' + (canInfo() ? '<span class="go" aria-hidden="true">&#8250;</span>' : '') + '</div>';
 }
 
 /* ---------- 出荷（今日・千葉・BO） ---------- */
@@ -459,9 +528,104 @@ function normNo(s){ return String(s || "").replace("#", "").trim(); }
 function siteOf(sku){ var it = BY[sku], s = it ? it[3] : ""; return s.indexOf("群馬") >= 0 ? "群馬" : s.indexOf("千葉") >= 0 ? "千葉" : ""; }
 function shelf(sku){ var it = BY[sku]; if (!it) return 0; return siteOf(sku) === "群馬" ? it[5] : it[4]; }
 function ageText(d){ return d == null ? "" : d === 0 ? "今日" : d + "日前"; }
-function packKey(){ return "km_packed_" + D.now.slice(0, 10); }
-function getPacked(){ try { return JSON.parse(localStorage.getItem(packKey()) || "{}"); } catch (e) { return {}; } }
-function setPacked(o){ try { localStorage.setItem(packKey(), JSON.stringify(o)); } catch (e) {} }
+/* ---------- 「梱包済み」の印（2026-12-25 から、鈴木さんと蔡さんの画面で共有） ----------
+ * km_pack＝いま見えている印 { 鍵: [押した人 own/cb, 時刻] }。km_pkq＝まだサーバーに送れていない変更 { 鍵: { on, t, seen, force } }。
+ * 押した瞬間にこの端末へ残し、裏で送る。送れなかった分は消さずに取っておき、次の機会（次の操作・1分ごと・読み込み）に送り直す。
+ * 夜0時には消えない。消えるのは、押して外したとき・発送を登録したとき・7日たったとき。サーバーが古いとき（D.packed が無い）は、この端末だけの印になる。 */
+var PK = { timer: 0, busy: false, ng: false, at: 0, touch: Date.now() }, PK_KEEP = 7 * 86400000;
+function pkMe(){ return D.role === "chiba" ? "cb" : "own"; }
+function pkFresh(o){ var t = Date.now(); Object.keys(o).forEach(function(k){ var x = o[k], at = Array.isArray(x) ? x[1] : x && x.t; if (!(t - at < PK_KEEP)) delete o[k]; }); return o; }
+function getPacked(){ return pkFresh(lsGet("km_pack")); }
+function pkQ(){ return pkFresh(lsGet("km_pkq")); }
+function jstDay(t){ return new Date(t + 9 * 3600000).toISOString().slice(0, 10); }
+function hm(t){ return new Date(t + 9 * 3600000).toISOString().slice(11, 16); }
+/** 前の日に付けたまま、まだ発送を登録していない印か */
+function oldMark(m){ return !!m && jstDay(m[1]) < D.now.slice(0, 10); }
+function markNote(m){
+  if (!m) return "";
+  if (oldMark(m)) return (daysAgo(jstDay(m[1])) === 1 ? "昨日" : md(jstDay(m[1]))) + " 梱包・まだ登録していません";
+  return m[0] === pkMe() ? "" : (m[0] === "cb" ? "蔡さん" : "鈴木さん") + "が " + hm(m[1]) + " に梱包";
+}
+function togglePacked(k){
+  if (sentMap(shipPlan())[k]) return;                       // 発送済みのカードは変えない
+  var p = getPacked(), q = pkQ(), cur = p[k], t = Date.now();
+  if (cur) {
+    var other = cur[0] !== pkMe();
+    if (other && !confirm((cur[0] === "cb" ? "蔡さん" : "鈴木さん") + "が " + (oldMark(cur) ? md(jstDay(cur[1])) + " " : "") + hm(cur[1]) + " に梱包済みにしています。外しますか？")) return;
+    delete p[k]; q[k] = { on: 0, t: t, seen: cur[1], force: other ? 1 : 0 };
+  } else { p[k] = [pkMe(), t]; q[k] = { on: 1, t: t }; }
+  lsSet("km_pack", p); lsSet("km_pkq", q);
+  clearTimeout(PK.timer); PK.timer = setTimeout(pkSend, 400);
+}
+/** まだ送れていない分を送り、ほかの端末の分も受け取る。pull＝変更が無くても受け取りに行く */
+function pkSend(pull){
+  if (MOCK || PK.busy || !D || !D.packed) return;
+  var c = pkQ(), ks = Object.keys(c); if (!ks.length && pull !== true) return;
+  PK.busy = true;
+  call("setPacked", [c]).then(function(r){
+    var was = PK.ng; PK.busy = false; PK.ng = false;
+    var q = pkQ(); ks.forEach(function(k){ if (q[k] && q[k].t === c[k].t) delete q[k]; }); lsSet("km_pkq", q);   // 送っている間に押し直した分は残す
+    if (Object.keys(q).length) PK.timer = setTimeout(pkSend, 400);
+    var ch = pkMerge(r); if ((ch || was) && !SEND) { render(); updateBadges(); }
+    if (r && r.moved && r.moved.length && !SEND) doneBar('<b>' + noLbl(r.moved[0].replace(/^(C|BO)\|/, "").split("|")[0]) + ' の印は、ほかの画面でいま変わりました</b><small>一覧を見て、違っていたらもう一度押してください</small>', true);
+  }, function(){ PK.busy = false; if (!PK.ng) { PK.ng = true; if (!SEND) render(); } });
+}
+/** サーバーの印に、まだ送れていない分を重ねて、この端末の印にする。変わったら true */
+function pkMerge(r){
+  if (!r || !r.k || r.at < PK.at) return false;             // 前に受け取ったものより古い返事は使わない
+  PK.at = r.at;
+  var p = {}, c = pkQ(), was = JSON.stringify([getPacked(), D.sent || []]);
+  Object.keys(r.k).sort().forEach(function(k){ p[k] = r.k[k]; });
+  Object.keys(c).forEach(function(k){ if (!c[k].on) delete p[k]; else if (!p[k]) p[k] = [pkMe(), c[k].t]; });
+  lsSet("km_pack", p); if (r.sent) D.sent = r.sent;
+  return JSON.stringify([p, D.sent || []]) !== was;
+}
+/** 発送を登録した注文の印を消す（サーバーの分は、サーバーが登録のときに消している） */
+function pkForget(k){ ["km_pack", "km_pkq"].forEach(function(n){ var o = lsGet(n); delete o[k]; lsSet(n, o); }); }
+/** 読み込んだとき */
+function pkLoad(){
+  var t = Date.now(), s = getSent(), at = lsGet("km_sent_at"), w = {};
+  if (!lsStr("km_pkv")) {                                   // この版で最初の1回だけ：今日の印を、共有の印として送り出す
+    var o = lsGet("km_packed_" + D.now.slice(0, 10)), p = getPacked(), q = pkQ();
+    Object.keys(o).forEach(function(k){ if (!p[k]) { p[k] = [pkMe(), t]; q[k] = { on: 1, t: t }; } });
+    lsSet("km_pack", p); lsSet("km_pkq", q); try { localStorage.setItem("km_pkv", "1"); } catch (e) {}
+  }
+  (D.waiting || []).forEach(function(x){ w[x.no] = 1; });
+  Object.keys(s).forEach(function(k){                       // 発送登録ずみの印：30日で消す。時刻の無い古い印は、いま付けたことにする（預かりの分と蔡さんの画面はそのまま）
+    if (at[k] && t - at[k] > 30 * 86400000) { delete s[k]; delete at[k]; }
+    else if (!at[k] && pkMe() === "own" && !w[k.replace(/^(C|BO)\|/, "").split("|")[0]]) at[k] = t;
+  });
+  lsSet("km_sent", s); lsSet("km_sent_at", at);
+  if (D.packed) { pkMerge(D.packed); pkSend(); }
+}
+/** 出荷の画面を開いて使っている間だけ、1分ごとに受け取る（触らなくなって10分で止める）。送り残しは、どの画面でも送り直す */
+setInterval(function(){
+  if (!D || document.visibilityState !== "visible") return;
+  if (Object.keys(pkQ()).length) pkSend();
+  else if (!SEND && (view === "today" || view === "cb") && Date.now() - PK.touch < 600000) pkSend(true);
+}, 60000);
+document.addEventListener("click", function(){ PK.touch = Date.now(); }, true);
+function pkAlert(){ return PK.ng && Object.keys(pkQ()).length ? '<div class="warn" style="margin:0 0 12px">「梱包済み」の印を、まだほかの画面に送れていません。電波が戻ると自動で送ります。</div>' : ''; }
+function packNote(){ return D.packed ? '「梱包済み」の印は、鈴木さんと蔡さんの両方の画面に出ます。' : '「梱包済み」の印は、このスマホの中だけに残ります。'; }
+
+/* ---------- 発送登録ずみの印（2026-12-25 から、ほかの端末で登録した分も出す） ----------
+ * この端末の分は km_sent（番号）と km_sent_at（時刻）、ほかの端末の分は D.sent（発送連絡ログの1日分）。
+ * 登録から15分たったあとに取り直したWixの一覧に、まだ未発送で残っている注文は、登録が取り消されたか入っていない。
+ * 印を外して、もう一度送れるようにし、カードに知らせを出す。 */
+var SENT_WAIT = 15 * 60000, LOST = {};
+function sentMap(P){
+  var out = {}, loc = getSent(), at = lsGet("km_sent_at"), feed = jst(D.planAt); LOST = {};
+  P.gm.concat(P.cb).forEach(function(x){
+    var open = (D.plan || []).some(function(r){ return normNo(r[1]) === x.o.no && r[6] > 0 && x.lines.some(function(l){ return l.sku === r[4]; }); });   // Wixではまだ未発送
+    var put = function(tr, t){ if (t && open && feed != null && feed - t > SENT_WAIT) LOST[x.key] = tr; else out[x.key] = tr; };
+    if (loc[x.key]) put(loc[x.key], at[x.key]);
+    if (!out[x.key]) (D.sent || []).forEach(function(s){
+      if (s[0] === x.o.no && !(s[4] && x.site && s[4] !== x.site) && x.lines.every(function(l){ return s[1].indexOf(l.sku) >= 0; })) put(s[2], jst(s[3]));
+    });
+    if (out[x.key]) delete LOST[x.key];
+  });
+  return out;
+}
 
 /**
  * Wixの未発送明細を「群馬で今日出す／千葉が出す／BO」に振り分ける。
@@ -481,14 +645,24 @@ function shipPlan(){
   var orders = {}, list = [];
   (D.plan || []).forEach(function(r){
     var no = normNo(r[1]);
-    if (!orders[no]) { orders[no] = { no: no, d: r[0], who: r[2], pref: r[3], partial: !!r[7], ship: r[8], lines: [] }; list.push(orders[no]); }
+    if (!orders[no]) { orders[no] = { no: no, d: r[0], who: r[2], pref: r[3], partial: /発送/.test(r[7]), refund: false, ship: String(r[8] || "").replace(/^一部返金あり[^　]*　/, ""), lines: [] }; list.push(orders[no]); }
+    if (/返金/.test([r[7], r[8], r[9]].join(" "))) orders[no].refund = true;
     orders[no].lines.push({ sku: r[4], name: (BY[r[4]] && BY[r[4]][1]) || r[5] || r[4], qty: r[6], opt: r[9] || "", done: r[10] == null ? null : r[10] });
   });
 
   // 出荷元振替リストにある明細は、マスターの出荷担当ではなく「実際の出荷元」で振り分ける
+  // 4つ目があるときは、その数だけが「実際の出荷元」から出て、残りは担当の場所から出る（2個のうち1個を群馬から、など）
   var rr = {};
-  (D.reroute || []).forEach(function(r){ var t = String(r[2]); rr[normNo(r[0]) + "|" + r[1]] = t.indexOf("群馬") >= 0 ? "群馬" : t.indexOf("千葉") >= 0 ? "千葉" : ""; });
-  var siteFor = function(no, sku){ return rr[no + "|" + sku] || siteOf(sku); };
+  (D.reroute || []).forEach(function(r){ var t = String(r[2]); rr[normNo(r[0]) + "|" + r[1]] = { to: t.indexOf("群馬") >= 0 ? "群馬" : t.indexOf("千葉") >= 0 ? "千葉" : "", n: r[3] == null ? null : r[3] }; });
+  var siteFor = function(no, sku){ var r = rr[no + "|" + sku]; return (r && r.n == null && r.to) || siteOf(sku); };
+  /** 明細を、出す場所ごとの数に分ける → [[場所, 明細], …] */
+  var cut = function(no, l){
+    var r = rr[no + "|" + l.sku], home = siteOf(l.sku);
+    if (!r || r.n == null || !r.to || !home || r.to === home) return [[siteFor(no, l.sku) || (r && r.to) || "", l]];
+    var m = Math.max(0, Math.min(l.qty, r.n)), part = function(n, oth, from){ var x = {}; for (var k in l) x[k] = l[k]; x.qty = n; x.oth = oth; x.from = from; return x; };
+    r.n -= m;                                               // 同じ品番が2行に分かれた注文でも、合わせて振り替えた数まで
+    return [[r.to, part(m, l.qty - m, home)], [home, part(l.qty - m, m, r.to)]].filter(function(t){ return t[1].qty > 0; });
+  };
 
   var gm = [], cb = [], unknown = [], shippedPartial = 0;
   list.forEach(function(o){
@@ -496,11 +670,10 @@ function shipPlan(){
     o.lines.forEach(function(l){
       if (boKey[o.no + "|" + l.sku] || (!BY[l.sku] && boNo[o.no])) return;   // BO側で扱う
       if (l.qty <= 0 || (o.partial && l.done == null)) { shippedPartial++; return; }   // 発送済みの明細
-      var s = siteFor(o.no, l.sku);
-      if (s === "群馬") g.push(l); else if (s === "千葉") c.push(l); else unknown.push({ o: o, l: l });
+      cut(o.no, l).forEach(function(t){ if (t[0] === "群馬") g.push(t[1]); else if (t[0] === "千葉") c.push(t[1]); else unknown.push({ o: o, l: t[1] }); });
     });
-    if (g.length) gm.push({ key: o.no, o: o, lines: g, bo: false });
-    if (c.length) cb.push({ key: "C|" + o.no, o: o, lines: c, bo: false });
+    if (g.length) gm.push({ key: o.no, o: o, lines: g, bo: false, site: "群馬" });
+    if (c.length) cb.push({ key: "C|" + o.no, o: o, lines: c, bo: false, site: "千葉" });
   });
 
   boRows.sort(function(a, b){ return a.d === b.d ? (a.no < b.no ? -1 : 1) : (a.d < b.d ? -1 : 1); });
@@ -510,11 +683,16 @@ function shipPlan(){
     if (left[b.sku] >= b.qty) {
       left[b.sku] -= b.qty;
       var o = orders[b.no] || { no: b.no, d: b.d, who: b.who, pref: "", ship: "" };
-      // Amazon の明細は、BOで引いた数ではなく注文の数で出す（千葉の棚から先に引いた分と一緒に送るため）
-      var al = /^AMZ-/.test(b.no) && orders[b.no] && orders[b.no].lines.filter(function(l){ return l.sku === b.sku; })[0];
-      var bl = al ? { d: b.d, no: b.no, who: b.who, sku: b.sku, name: b.name, qty: al.qty, due: b.due } : b;
-      var x = { key: "BO|" + b.no + "|" + b.sku, o: o, lines: [bl], bo: true };
-      if (siteFor(b.no, b.sku) === "群馬") gm.push(x); else cb.push(x);
+      // BOで引いた数ではなく、注文の未発送の数で出す（棚から先に引いた分と一緒に送るため）
+      var aq = 0, al = null; (orders[b.no] ? orders[b.no].lines : []).forEach(function(l){ if (l.sku === b.sku && l.qty > 0) { aq += l.qty; al = al || l; } });
+      var bl = { d: b.d, no: b.no, who: b.who, sku: b.sku, name: b.name, opt: al ? al.opt : "", qty: aq || b.qty, came: aq ? b.qty : 0, guess: !aq, due: b.due }, home = siteOf(b.sku);
+      cut(b.no, bl).forEach(function(t){
+        var cb1 = t[0] !== "群馬", to = cb1 ? cb : gm;
+        if (!t[1].oth || t[0] === home) { to.push({ key: "BO|" + b.no + "|" + b.sku, o: o, lines: [t[1]], bo: true, site: cb1 ? "千葉" : "群馬" }); return; }
+        // もう片方の場所から出す分は、その場所のふつうのカードに入れる（同じ注文のカードがあれば足す）
+        var key = (cb1 ? "C|" : "") + b.no, was = to.filter(function(x){ return x.key === key; })[0]; t[1].came = 0;
+        if (was) was.lines.push(t[1]); else to.push({ key: key, o: o, lines: [t[1]], bo: false, site: cb1 ? "千葉" : "群馬" });
+      });
     } else wait.push(b);
   });
   var byDate = function(a, b){ return a.o.d < b.o.d ? -1 : 1; };
@@ -533,27 +711,28 @@ function amzDue(o){
 }
 function oHead(o, extra){
   var am = isAmz(o.no);
-  return '<div class="oh"><span class="no">' + (am ? 'Amazon' : (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no)) + '</span><span>' + md(o.d) + '（' + ageText(daysAgo(String(o.d).slice(0, 10))) + '）</span>' + amzDue(o) + (extra || '') + '</div>' +
+  return '<div class="oh"><span class="no">' + (am ? 'Amazon' : (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no)) + '</span><span>' + md(o.d) + '（' + ageText(daysAgo(String(o.d).slice(0, 10))) + '）</span>' + amzDue(o) + (o.refund ? '<span class="tag ng">一部返金あり・' + (CHIBA ? '鈴木さんに確認' : '送る物を確認') + '</span>' : '') + (extra || '') + '</div>' +
     '<div class="who">' + (am ? [esc(String(o.no).replace(/^AMZ-/, "")), o.who ? esc(o.who) + ' 様' : ''] : [o.who ? esc(o.who) + ' 様' : '', esc(o.pref || ''), esc(o.ship || '')]).filter(function(s){ return s; }).join(' ・ ') + '</div>';
 }
-function oLine(l){ return '<div class="ln"><span class="lq">×' + l.qty + '</span><span class="lnm">' + esc(cleanName(l.name)) + (l.opt ? '<br><span class="lop">' + esc(l.opt) + '</span>' : '') + '<span class="lsk">' + esc(l.sku) + (l.done ? ' ・ 発送済み ' + l.done : '') + '</span></span></div>'; }
+function oLine(l){ return '<div class="ln"><span class="lq">×' + l.qty + '</span><span class="lnm">' + esc(cleanName(l.name)) + (l.opt ? '<br><span class="lop">' + esc(l.opt) + '</span>' : '') + '<span class="lsk">' + esc(l.sku) + (l.done ? ' ・ 発送済み ' + l.done : '') + (l.came && l.came < l.qty ? ' ・ うち入荷した分 ' + l.came : '') + (l.oth ? '<span class="oth">注文は' + (l.qty + l.oth) + '個。あと' + l.oth + '個は' + l.from + 'から出します</span>' : '') + '</span></span></div>'; }
+function noLbl(no){ return isAmz(no) ? "Amazonの注文 " + esc(String(no).replace(/^AMZ-/, "")) : (/^[0-9]+$/.test(no) ? "#" : "") + esc(no); }
 /** 一番上の知らせ（取り込みが止まっているときだけ）。いつもの取得時刻は右上と一番下に出す */
 function stampNote(){
   if (planStopped()) return '<div class="alert stop"><b>Wixからの取り込みが ' + esc(D.planAt) + ' から止まっています。</b><br>そのあとの注文がこの一覧に出ていないかもしれません。' + (CHIBA ? '鈴木さんに知らせてください。' : 'Wixの注文画面も見て確かめてください。') + '</div>';
-  return D.planAt ? '' : '<div class="alert">出荷予定シートがまだありません。カゲヌイ本体の次の10分バッチで作られます。</div>';
+  return D.planAt ? '' : '<div class="alert">出荷予定シートがまだありません。カゲヌイ本体の次の回（5分おき）に作られます。</div>';
 }
-function planFoot(){ return D.planAt ? 'Wixの未発送（支払い済み）を ' + esc(D.planAt) + ' に取得。10分おきに更新されます。' : ''; }
+function planFoot(){ return D.planAt ? 'Wixの未発送（支払い済み）を ' + esc(D.planAt) + ' に取得。5分おきに更新されます。' : ''; }
 
 /** 残りの件数・進み具合・印刷ボタン。print＝data-print の値 */
 function shipBar(todo, fin, packed, print){
-  var pk = todo.filter(function(x){ return packed[x.key]; }).length, tot = todo.length + fin.length;
-  return '<div class="tbar"><b>残り ' + todo.length + '件</b><span>梱包済み ' + pk + (fin.length ? ' ・ 発送済み ' + fin.length : '') + '</span>' +
+  var pk = todo.filter(function(x){ return packed[x.key]; }).length, tot = todo.length + fin.length, old = todo.filter(function(x){ return oldMark(packed[x.key]); }).length;
+  return '<div class="tbar"><b>残り ' + todo.length + '件</b><span>梱包済み ' + pk + (old ? '（<span class="zl">前の日 ' + old + '</span>）' : '') + (fin.length ? ' ・ 発送済み ' + fin.length : '') + '</span>' +
     (todo.length ? '<button data-print="' + print + '">宛先を印刷</button>' : '') + '</div><div class="prog"><i style="width:' + (tot ? (pk + fin.length) / tot * 100 : 0) + '%"></i></div>';
 }
 var SHIP_HINT = '<div class="hint">注文を押すと「梱包済み」になり、伝票を読めます。</div>';
 /** 発送済みの注文は一覧の下に集める */
 function doneBlock(fin, cls, packed, sent, trs){
-  return fin.length ? '<div class="sec">発送済み（10分ほどで消えます）</div>' + fin.map(function(x){ return ordCard(x, cls, packed, sent, trs); }).join("") : '';
+  return fin.length ? '<div class="sec">発送済み（5分ほどで消えます）</div>' + fin.map(function(x){ return ordCard(x, cls, packed, sent, trs); }).join("") : '';
 }
 /** 棚から取る数。ふだんは畳んでおく。発送済みの注文の分は数えない */
 function pickBlock(todo){
@@ -572,14 +751,14 @@ function pickBlock(todo){
 /** 今日出荷（群馬から自分で出すもの） */
 function renderToday(){
   if (CHIBA) return renderGmView();
-  var P = shipPlan(), packed = getPacked(), sent = getSent(), trs = getTr(), h = stampNote();
+  var P = shipPlan(), packed = getPacked(), sent = sentMap(P), trs = getTr(), h = stampNote() + pkAlert();
   if (!P.gm.length) { $("v-today").innerHTML = h + '<div class="empty">今日群馬から出すものはありません</div>' + unknownBlock(P) + '<div class="foot">' + planFoot() + '</div>'; return; }
   var todo = P.gm.filter(function(x){ return !sent[x.key]; }), fin = P.gm.filter(function(x){ return sent[x.key]; });
   h += shipBar(todo, fin, packed, "1") + pickBlock(todo);
   h += todo.length ? SHIP_HINT : '<div class="empty">今日の分はすべて発送登録しました</div>';
   todo.forEach(function(x){ h += ordCard(x, "gm", packed, sent, trs); });
   h += unknownBlock(P) + doneBlock(fin, "gm", packed, sent, trs);
-  h += '<div class="foot">' + planFoot() + 'チェックはこのスマホの中だけに残ります（日付が変わるとリセット）。「送る」を押すと、お客様に発送のお知らせが届きます。' + (P.shippedPartial ? '一部発送済みの注文で先に出た明細 ' + P.shippedPartial + '件は除いています（' + (/発送記録OK/.test(D.planState || "") ? 'Wixの発送記録で確認' : '発送記録が取れなかったので推定') + '）。' : '') + '</div>';
+  h += '<div class="foot">' + planFoot() + '' + packNote() + '「送る」を押すと、お客様に発送のお知らせが届きます。' + (P.shippedPartial ? '一部発送済みの注文で先に出た明細 ' + P.shippedPartial + '件は除いています（' + (/発送記録OK/.test(D.planState || "") ? 'Wixの発送記録で確認' : '発送記録が取れなかったので推定') + '）。' : '') + '</div>';
   $("v-today").innerHTML = h;
 }
 /** 蔡さん用: 群馬から出す注文を見るだけ（チェック・伝票読取・印刷なし） */
@@ -590,15 +769,17 @@ function renderGmView(){
   P.gm.forEach(function(x){
     h += '<div class="ord nock ' + (x.bo ? 'bo' : 'gm') + '">' + oHead(x.o, x.bo ? '<span class="tag bo">BO・入荷済み</span>' : '') + x.lines.map(oLine).join("") + '</div>';
   });
-  h += '<div class="foot">群馬（鈴木さん）が出す分です。こちらでの操作は要りません。出荷されると10分ほどで一覧から消えます。</div>';
+  h += '<div class="foot">群馬（鈴木さん）が出す分です。こちらでの操作は要りません。出荷されると5分ほどで一覧から消えます。</div>';
   $("v-today").innerHTML = h;
 }
 /** 出荷する注文のカード（タップで梱包チェック → 伝票を読む → 発送登録）。cls＝gm/cb */
 function ordCard(x, cls, packed, sent, trs, extra){
-  var on = !!(packed[x.key] || sent[x.key]);
-  return '<div class="ord ' + (x.bo ? 'bo' : cls) + (sent[x.key] ? ' done' : on ? ' packed' : '') + '" data-pk="' + esc(x.key) + '"><span class="ck">' + (on ? '&#10003;' : '') + '</span>' +
+  var on = !!(packed[x.key] || sent[x.key]), mk = sent[x.key] ? '' : markNote(packed[x.key]);
+  return '<div class="ord ' + (x.bo ? 'bo' : cls) + (sent[x.key] ? ' done' : on ? ' packed' + (oldMark(packed[x.key]) ? ' old' : '') : '') + '" data-pk="' + esc(x.key) + '"><span class="ck">' + (on ? '&#10003;' : '') + '</span>' +
     oHead(x.o, (x.bo ? '<span class="tag bo">BO・入荷済み</span>' : '') + (extra || '')) + x.lines.map(oLine).join("") +
     (x.bo && !CHIBA ? '<div class="foot" style="margin:6px 0 0">' + boNote(x.o.no) + '</div>' : '') +
+    (LOST[x.key] ? '<div class="warn" style="margin-top:8px">前に登録した伝票 ' + esc(fmtTr(LOST[x.key])) + ' は、' + (isAmz(x.o.no) ? 'Amazon' : 'Wix') + 'に入っていないか取り消されています。' + (CHIBA ? '鈴木さんに確かめてください。' : (isAmz(x.o.no) ? 'セラーセントラル' : 'Wixの注文画面') + 'を確かめて、まだなら登録し直してください。') + '</div>' : '') +
+    (mk ? '<div class="mk">' + esc(mk) + '</div>' : '') +
     (sent[x.key] ? '<div class="sendrow"><span class="tag ok">発送連絡済み ' + fmtTr(sent[x.key]) + '</span></div>' :
       !packed[x.key] ? '' :                                     // 梱包チェックが先。押すまでボタンは出さない
       trs[x.key] ? '<div class="sendrow"><span class="tag wt">番号 ' + fmtTr(trs[x.key].t) + '</span><button class="sendbtn" data-send="' + esc(x.key) + '">Wixで入力</button></div>' :
@@ -607,7 +788,7 @@ function ordCard(x, cls, packed, sent, trs, extra){
 /** BOの消込の案内。Wixの注文は発送記録を見て本体（bo_auto.gs）が入出庫ログに入れる。Amazonの注文だけは今も手で入れる（2026-12-23） */
 function boNote(no){
   return isAmz(no) ? 'Amazonの注文は、出したら入出庫ログに「出荷（BO消込）」を入れる' :
-    'BOの消込は、発送を登録すると10分ほどで自動で入ります（入出庫ログに手で入れなくて大丈夫です）';
+    'BOの消込は、発送を登録すると5分ほどで自動で入ります（入出庫ログに手で入れなくて大丈夫です）';
 }
 function unknownBlock(P){
   if (!P.unknown.length) return "";
@@ -621,7 +802,7 @@ function unknownBlock(P){
 function waitingBlock(){
   var W = (!CHIBA && D.waiting) || [];
   if (!W.length) return '';
-  var h = '<div class="warn" style="margin:0 0 12px"><b>Wixへの手入力待ち ' + W.length + '件</b>（切替前の注文はAPIで登録できないため。Wixに入力すると次の更新で自動で消えます）';
+  var h = '<div class="warn" style="margin:0 0 12px"><b>Wixへの手入力待ち ' + W.length + '件</b>（この画面からは登録できない古い注文です。Wixに入力すると、次の更新で消えます）';
   W.forEach(function(w, i){
     h += '<div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="no">#' + esc(w.no) + '</span><span class="num">' + fmtTr(w.tracking) + '</span><span style="opacity:.7">' + esc(w.detail) + ' ・ ' + esc(w.who) + ' ' + esc(w.at) + '</span>' +
          '<button class="btn" style="font-family:inherit" data-wait="' + i + '">番号をコピーしてWixを開く</button></div>';
@@ -629,7 +810,7 @@ function waitingBlock(){
   return h + '</div>';
 }
 function renderCb(){
-  var P = shipPlan(), packed = getPacked(), sent = getSent(), trs = getTr(), h = stampNote() + waitingBlock();
+  var P = shipPlan(), packed = getPacked(), sent = sentMap(P), trs = getTr(), h = stampNote() + pkAlert() + waitingBlock();
   var todo = P.cb.filter(function(x){ return !sent[x.key]; }), fin = P.cb.filter(function(x){ return sent[x.key]; });
   var late = todo.filter(function(x){ return !x.bo && daysAgo(String(x.o.d).slice(0, 10)) >= 3; }).length;
   if (!CHIBA) h += '<div class="health"><div><div class="l">千葉の未発送</div><div class="v num">' + todo.length + '件</div></div><div><div class="l">3日以上たった</div><div class="v num ' + (late ? 'zn' : 'z0') + '">' + late + '件</div></div><div><div class="l">入荷済みBO</div><div class="v num">' + todo.filter(function(x){ return x.bo; }).length + '件</div></div></div>';
@@ -641,8 +822,8 @@ function renderCb(){
     h += ordCard(x, "cb", packed, sent, trs, lt && !CHIBA ? '<span class="tag ng">' + age + '日経過・要確認</span>' : '');
   });
   h += doneBlock(fin, "cb", packed, sent, trs);
-  h += '<div class="foot">' + planFoot() + (CHIBA ? '梱包したら注文を押す →「伝票を読む」で佐川の伝票番号を読み取り →「送る」でWixに発送が登録され、お客様に発送のお知らせメールが届きます。チェックはこのスマホの中だけに残ります。登録した注文は10分ほどで一覧から消えます。</div>' + CB_UNPAIR :
-    'ティースリーが出す分。蔡さんがアプリで伝票を読むと、10分ほどでここから消えます（伝票番号をもらったときは、ここで代わりに登録もできます）。集荷まで中1〜2日かかるので、受注から3日以上たったものを要確認にしています。「BO・入荷済み」は千葉にBOぶんの在庫が入ったもので、出荷されたか確認が要ります。</div>');
+  h += '<div class="foot">' + planFoot() + (CHIBA ? '梱包したら注文を押す →「伝票を読む」で佐川の伝票番号を読み取り →「送る」でWixに発送が登録され、お客様に発送のお知らせメールが届きます。' + packNote() + '登録した注文は5分ほどで一覧から消えます。</div>' + CB_UNPAIR :
+    'ティースリーが出す分。蔡さんがアプリで伝票を読むと、5分ほどでここから消えます（伝票番号をもらったときは、ここで代わりに登録もできます）。集荷まで中1〜2日かかるので、受注から3日以上たったものを要確認にしています。「BO・入荷済み」は千葉にBOぶんの在庫が入ったもので、出荷されたか確認が要ります。</div>');
   $("v-cb").innerHTML = h;
 }
 var CB_UNPAIR = '<button class="btn" style="width:100%;font-family:inherit;margin-top:14px" data-unpair="1">このスマホの連携を解除</button>';
@@ -671,7 +852,7 @@ function renderBo(){
     h += '<div class="bolist">';
     rows.forEach(function(r){
       var lt = r.due && daysAgo(r.due) > 0;
-      h += '<div class="bl"><span class="no">' + (/^[0-9]+$/.test(r.no) ? '#' : '') + esc(r.no) + '</span><span class="w">' + md(r.d) + ' ・ ' + esc(r.who || '') + '</span><span class="num">×' + r.qty + '</span>' + (r.due ? '<span class="tag ' + (lt ? 'ng' : 'wt') + '">納期 ' + md(r.due) + '</span>' : '') + '</div>';
+      h += '<div class="bl"' + (!canInfo() ? '' : ' data-ord="' + esc(r.no) + '" role="button" tabindex="0"') + '><span class="no">' + (/^[0-9]+$/.test(r.no) ? '#' : '') + esc(r.no) + '</span><span class="w">' + md(r.d) + '（' + ageText(daysAgo(r.d)) + '） ・ ' + esc(r.who || '') + '</span><span class="num">×' + r.qty + '</span>' + (r.due ? '<span class="tag ' + (lt ? 'ng' : 'wt') + '">納期 ' + md(r.due) + '</span>' : '') + '</div>';
     });
     h += '</div></div>';
   });
@@ -685,8 +866,8 @@ function lateList(wait){
   var L = wait.filter(function(b){ return b.due && daysAgo(b.due) > 0; }).sort(function(a, b){ return a.due === b.due ? (a.d < b.d ? -1 : 1) : (a.due < b.due ? -1 : 1); });
   if (!L.length) return '<div class="empty">納期を過ぎた注文はありません</div>';
   return L.map(function(b){
-    return '<div class="row"><span class="q num">×' + b.qty + '</span><div class="t"><span class="no">' + (/^[0-9]+$/.test(b.no) ? '#' : '') + esc(b.no) + '</span><span class="tag ng">' + daysAgo(b.due) + '日超過</span><span>納期 ' + md(b.due) + '</span></div>' +
-      '<div class="n">' + esc(cleanName(b.name)) + '</div><div class="m">' + [b.who ? esc(b.who) + ' 様' : '', md(b.d) + ' 受注', esc(b.sku), siteOf(b.sku)].filter(function(s){ return s; }).map(function(s){ return '<span style="display:inline-block">' + s + '</span>'; }).join(' ・ ') + '</div></div>';
+    return '<div class="row"' + (!canInfo() ? '' : ' data-ord="' + esc(b.no) + '" role="button" tabindex="0" style="cursor:pointer"') + '><span class="q num">×' + b.qty + '</span><div class="t"><span class="no">' + (/^[0-9]+$/.test(b.no) ? '#' : '') + esc(b.no) + '</span><span class="tag ng">' + daysAgo(b.due) + '日超過</span><span>納期 ' + md(b.due) + '</span></div>' +
+      '<div class="n">' + esc(cleanName(b.name)) + '</div><div class="m">' + [b.who ? esc(b.who) + ' 様' : '', md(b.d) + ' 受注（' + ageText(daysAgo(b.d)) + '）', esc(b.sku), siteOf(b.sku)].filter(function(s){ return s; }).map(function(s){ return '<span style="display:inline-block">' + s + '</span>'; }).join(' ・ ') + '</div></div>';
   }).join("") + '<div class="foot">納期が古い注文から並べています。入荷して棚に数が入ると、古い注文から「今日出荷」か「千葉出荷」に移ります。</div>';
 }
 
@@ -751,12 +932,13 @@ function autoCam(){ return !!window.KagenuiNative || !!(window.matchMedia && mat
 function doneBar(html, ng){ var b = $("donebar"); b.className = html ? (ng ? 'on ng' : 'on') : ''; b.innerHTML = html ? '<div><p>' + html + '</p><button aria-label="閉じる">&#215;</button></div>' : ''; }
 function sentBar(S){
   var o = S.x.o, no = isAmz(o.no) ? 'Amazonの注文' : (/^[0-9]+$/.test(o.no) ? '#' : '') + esc(o.no);
-  doneBar('<b>&#10003; ' + no + (S.amazon ? ' の出荷通知を受け付けました' : S.api ? ' の発送を登録しました' : ' がWixに入っているのを確認しました') + '</b><small>' + CARR[carrierOf(S)] + ' <span class="num">' + fmtTr(S.tracking) + '</span>' + (S.amazon ? ' ・ 2分ほどで反映' : '') + '</small>');
+  doneBar('<b>&#10003; ' + no + (S.amazon ? ' の出荷通知を受け付けました' : S.api ? ' の発送を登録しました' : ' がWixに入っているのを確認しました') + '</b><small>' + CARR[carrierOf(S)] + ' <span class="num">' + fmtTr(S.tracking) + '</span>' + (S.amazon ? ' ・ 2分ほどで反映' : '') + (S.logErr ? '<br>登録はできました。記録（発送連絡ログ）だけ残せませんでした。' + (CHIBA ? '鈴木さんに知らせてください。' : '') : '') + '</small>', !!S.logErr);
 }
 /** 登録できた注文の終わり方。人の作業が残るもの（Wixへの手入力の預かり・AmazonのBO）だけ、説明を出して止まる */
 function finishSend(S){
-  if (S.queued || (S.x.bo && !CHIBA && isAmz(S.x.o.no))) { S.step = "ok"; renderSend(); return; }
-  closeSend(); sentBar(S);
+  if (S.queued || S.dupOk || (S.x.bo && !CHIBA && isAmz(S.x.o.no))) { S.step = "ok"; if (SEND === S) renderSend(); else if (!SEND) sentBar(S); return; }
+  if (SEND === S) closeSend();
+  if (!SEND) sentBar(S);
 }
 
 function openSend(key){
@@ -796,14 +978,27 @@ function renderSend(){
     h += '<div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div><div class="carr"><b>' + CARR[carrierOf(S)] + '</b><button data-act="carrier">' + CARR[carrierOf(S) === "jp" ? "sagawa" : "jp"] + 'に変える</button></div>' +
       '<div class="who" style="text-align:center;margin-bottom:8px">' + (isAmz(o.no) ? 'Amazon ・ この明細を出荷済みにします' : 'この明細を発送済みにします') + '</div>';
     if (pv) pv.lines.forEach(function(l){ h += '<div class="cfl' + (l.send ? ' on' : '') + '"><span class="num">×' + (l.send ? l.remain : 0) + '</span><span>' + esc(l.name) + (l.opt ? '<span class="lop">' + esc(l.opt) + '</span>' : '') + (l.send ? '' : '（今回は送らない）') + '</span></div>'; });
-    h += '<div class="who" style="margin:8px 0">' + (isAmz(o.no) ? '「送る」を押すと2分ほどでAmazonに出荷通知が入り、お客様にAmazonから発送のお知らせが届きます。' : '「送る」を押すとWixに発送が登録され、お客様に発送のお知らせが届きます（Wixのメール設定どおり）。') + '</div>';
-    h += '<div class="smbtns"><button data-act="back">戻る</button><button class="pri" data-act="send">送る</button></div>';
+    if (!(pv && pv.dup && !pv.dup.same)) h += '<div class="who" style="margin:8px 0">' + (isAmz(o.no) ? '「送る」を押すと2分ほどでAmazonに出荷通知が入り、お客様にAmazonから発送のお知らせが届きます。' : '「送る」を押すとWixに発送が登録され、お客様に発送のお知らせが届きます（Wixのメール設定どおり）。') + '</div>';
+    var du = pv && pv.dup;
+    if (S.warn) { h += '<div class="warn">' + esc(S.warn) + '</div>'; S.warn = ""; }
+    if (pv && pv.refund) h += '<div class="smmsg"><b>一部返金された注文です。</b><br>返金した商品が入っていないか、' + (CHIBA ? '鈴木さんに確かめてから' : '確かめてから') + '送ってください。</div>' + (pv.url ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(pv.url) + '">Wixの注文画面を開く</a>' : '');
+    if (du && du.same) h += '<div class="warn">同じお客様の ' + noLbl(du.no) + ' にも登録した番号です。1箱にまとめたときは、そのまま「送る」を押してください。</div>';
+    if (du && !du.same) h += '<div class="smmsg"><b>この伝票番号は、' + esc(du.at) + ' に ' + noLbl(du.no) + '（別のお客様）へ登録した番号です。</b><br>伝票の宛名を見てください。</div>' +
+      '<div class="smbtns"><button class="pri" data-act="back">伝票を読み直す</button></div><div class="smbtns"><button data-act="dupok">宛名はこの注文のお客様。この番号で登録する</button></div>';
+    else h += '<div class="smbtns"><button data-act="back">戻る</button><button class="pri" data-act="send">送る</button></div>';
   } else if (S.step === "ok") {
     h += '<div class="okbig">&#10003;</div><div style="text-align:center;font-size:14px">' + (S.amazon ? 'Amazonへの出荷通知を受け付けました' : S.queued ? '伝票番号を受け付けました' : S.api ? 'Wixに発送を登録しました' : 'Wixに入っているのを確認しました') + '</div><div class="trbig num" style="font-size:20px">' + fmtTr(S.tracking) + '</div>';
     if (S.amazon) h += '<div class="foot" style="text-align:center;margin:4px 0 0">2分ほどでAmazonに反映されます。うまく入らなかったときは鈴木さんにメールが届きます。作業はこれで完了です。</div>';
     if (S.queued) h += '<div class="foot" style="text-align:center;margin:4px 0 0">この注文はWixへの登録を鈴木さんが行います（お客様への発送メールはそのときに届きます）。作業はこれで完了です。</div>';
+    if (S.dupOk) h += '<div class="warn"><b>次に、' + noLbl(S.dupOk) + ' の番号を直してください。</b><br>先に登録した番号がまちがいです。' + (CHIBA ? '鈴木さんに知らせてください。</div>' : (isAmz(S.dupOk) ? 'セラーセントラル' : 'Wix') + 'で、正しい番号に入れ直します。</div>' + (S.preview && S.preview.dup && S.preview.dup.url ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(S.preview.dup.url) + '">Wixで ' + noLbl(S.dupOk) + ' を開く</a>' : ''));
+    if (S.logErr) h += '<div class="warn">登録はできました。記録（発送連絡ログ）だけ残せませんでした。' + (CHIBA ? '鈴木さんに知らせてください。' : '') + '</div>';
     if (S.x.bo && !CHIBA) h += isAmz(o.no) ? '<div class="warn">AmazonのBOの出荷です。入出庫ログに「出荷（BO消込）」を入れてください。</div>' : '<div class="foot" style="text-align:center;margin:8px 0 0">' + boNote(o.no) + '</div>';
     h += '<div class="smbtns"><button class="pri" data-act="close">閉じる</button></div>';
+  } else if (S.step === "unk") {
+    h += '<div class="warn"><b>登録できたか分かりません。</b><br>電波のある所で「もう一度確かめる」を押してください。二重に登録されることはありません。</div><div class="smbtns"><button data-act="close">閉じる</button><button class="pri" data-act="recheck">もう一度確かめる</button></div>';
+  } else if (S.step === "al") {
+    h += '<div class="warn"><b>この注文は、もう発送済みです。</b><br>' + (S.already.past || []).map(function(p){ return (p.at ? esc(p.at) + ' に' : '') + (String(p.who || '').indexOf("蔡さん") >= 0 ? '蔡さんが' : '') + (p.tracking ? ' ' + esc(fmtTr(p.tracking)) + ' で' : '') + '登録しています。'; }).join('<br>') +
+      '<br>同じ商品を2個出していないか、荷物を確かめてください。</div><div class="smbtns"><button data-act="close">閉じる</button><button class="pri" data-act="fresh">一覧を新しくする</button></div>';
   } else if (S.step === "err") {
     h += '<div class="smmsg">' + esc(S.msg) + '</div><div class="smbtns"><button data-act="close">閉じる</button><button class="pri" data-act="back">戻る</button></div>';
   }
@@ -817,7 +1012,7 @@ function updTr(){
 }
 function runServer(fn, args, ok, msg, onErr){
   var S = SEND; S.step = "busy"; S.msg = msg; renderSend();
-  var ng = function(e){ if (onErr && SEND === S && onErr(e)) return; S.step = "err"; S.back = S.back || "in"; S.msg = (e && e.message) ? e.message : String(e); beep("ng"); if (SEND === S) renderSend(); else if (S.bgNg) S.bgNg(S.msg); };
+  var ng = function(e){ if (e && e.net && S.onNet) { S.onNet(); return; } if (onErr && SEND === S && onErr(e)) return; S.step = "err"; S.back = S.back || "in"; S.msg = (e && e.message) ? e.message : String(e); beep("ng"); if (SEND === S) renderSend(); else if (S.bgNg) S.bgNg(S.msg); };
   // 返事を待つ間に小窓を閉じても、登録できた記録（送信済み）だけは残す（2026-10-16 #10286）
   if (!MOCK) call(fn, args).then(function(r){ if (SEND === S) ok(r); else if (S.bg) S.bg(r); }, ng);
   else setTimeout(function(){   // ローカル確認用
@@ -831,31 +1026,59 @@ function runServer(fn, args, ok, msg, onErr){
  * → そのときとSKU違いのときは、従来の「番号を保存 → Wix画面で手入力 → 確認」に自動で切り替える。
  */
 var KM_MANUAL_RE = /fulfiller|送れる明細/i;
-function shipReq(S, dry){ return [{ no: S.x.o.no, skus: S.x.lines.map(function(l){ return l.sku; }), tracking: S.tracking, carrier: S.carrier || "", dry: dry }]; }
+function shipReq(S, dry){
+  var q = {}; S.x.lines.forEach(function(l){ if (!l.guess) q[l.sku] = (q[l.sku] || 0) + l.qty; });   // 画面に出している数だけ登録する（Wixの一覧が取れず、数がはっきりしない明細は渡さない）
+  return [{ no: S.x.o.no, skus: S.x.lines.map(function(l){ return l.sku; }), tracking: S.tracking, carrier: S.carrier || "", dry: dry, dupOk: S.dupOk || "", v: 2, qtys: q, site: S.x.site || "", key: S.x.key }];
+}
+/** 「送る」の返事が来なかった：登録できたかを自動で確かめ直す（3秒おきに3回まで） */
+function recheck(S, n){
+  S.step = "busy"; S.msg = "電波が切れました。登録できたか確かめています…"; if (SEND === S) renderSend();
+  setTimeout(function(){
+    call("sendShipment", shipReq(S, true)).then(function(r){
+      if (r && r.already) { alreadyDone(S, r); return; }
+      S.preview = (r && r.lines) ? r : S.preview; S.step = "cf"; S.warn = "まだ登録されていません。もう一度「送る」を押してください。";
+      if (SEND === S) renderSend(); else if (S.bgNg) S.bgNg("まだ登録されていません。この注文をもう一度開いてください。");
+    }, function(e){
+      if (e && e.net && n < 2) return recheck(S, n + 1);
+      if (e && String(e.message).indexOf("#" + S.x.o.no + " に登録済み") >= 0) { alreadyDone(S, { same: true, past: [] }); return; }   // サーバーが古いとき
+      S.step = "unk"; beep("ng"); if (SEND === S) renderSend(); else if (S.bgNg) S.bgNg("登録できたか分かりません。電波のある所で、この注文をもう一度開いてください。");
+    });
+  }, 3000);
+}
+/** もう発送済みだった。同じ番号なら「登録できていた」、違う番号なら知らせて止まる */
+function alreadyDone(S, r){
+  S.already = r;
+  if (r.same) { S.api = true; markSent(S, true); finishSend(S); return; }
+  S.step = "al"; beep("ng");
+  if (SEND === S) renderSend(); else if (S.bgNg) S.bgNg("この注文は、もう発送済みです。一覧を新しくしてください。");
+}
 function saveTracking(){
-  var S = SEND; S.back = "in"; S.bg = S.bgNg = null;
+  var S = SEND; S.back = "in"; S.bg = S.bgNg = S.onNet = null; S.dupOk = "";
   runServer("sendShipment", shipReq(S, true), function(r){
+    if (r && r.already) return alreadyDone(S, r);
     S.preview = (r && r.lines) ? r : null; S.carrier = (r && CARR[r.carrier]) ? r.carrier : carrierOf(S); S.step = "cf"; S.msg = ""; beep("scan"); renderSend();
   }, isAmz(S.x.o.no) ? "Amazonの注文を確認中…" : "Wixの注文を確認中…", function(e){
     var m = (e && e.message) ? e.message : String(e);
     if (!KM_MANUAL_RE.test(m)) return false;
     if (CHIBA) { S.step = "err"; S.msg = "この注文はアプリから登録できませんでした。伝票番号を鈴木さんに連絡してください。（" + m + "）"; beep("ng"); renderSend(); return true; }
-    manualSave(S, "この注文はAPIで登録できないので、Wixの画面で入力してください。（" + m + "）"); return true;
+    manualSave(S, "この注文は、この画面から登録できません。Wixの画面で入力してください。（" + m + "）"); return true;
   });
 }
 function sendNow(){
   var S = SEND; S.back = "in";
   // 返事を待つ間に小窓を閉じたとき: 結果は下の帯で知らせる
-  S.bg = function(r){ if (r && r.queued && !CHIBA) return; S.api = true; S.amazon = !!(r && r.amazonQueued); markSent(S, true); if (!SEND && !(r && r.queued)) sentBar(S); };
+  S.onNet = function(){ recheck(S, 0); };                   // 返事が来ないときは、登録できたかを確かめ直す
+  S.bg = function(r){ if (r && r.already) { alreadyDone(S, r); return; } if (r && r.queued && !CHIBA) return; S.api = true; S.logErr = r && r.logErr; S.amazon = !!(r && r.amazonQueued); markSent(S, true); if (!SEND && !(r && r.queued)) sentBar(S); };
   S.bgNg = function(m){ if (!SEND) doneBar('<b>' + (/^[0-9]+$/.test(S.x.o.no) ? '#' : '') + esc(S.x.o.no) + ' は発送登録できていません</b><small>' + esc(m) + '</small>', true); };
   runServer("sendShipment", shipReq(S, false), function(r){
+    if (r && r.already) return alreadyDone(S, r);
     if (r && r.queued) { queuedDone(S, r); return; }
-    S.api = true; S.amazon = !!(r && r.amazonQueued); markSent(S, true); finishSend(S);
+    S.logErr = r && r.logErr; S.api = true; S.amazon = !!(r && r.amazonQueued); markSent(S, true); finishSend(S);
   }, isAmz(S.x.o.no) ? "Amazonへの出荷通知を受付中…" : "Wixに発送を登録中…", function(e){
     var m = (e && e.message) ? e.message : String(e);
     if (!KM_MANUAL_RE.test(m)) return false;
     if (CHIBA) { S.step = "err"; S.msg = "この注文はアプリから登録できませんでした。伝票番号を鈴木さんに連絡してください。（" + m + "）"; beep("ng"); renderSend(); return true; }
-    manualSave(S, "切替前の注文なのでAPIでは登録できませんでした。Wixの画面で入力してください。"); return true;
+    manualSave(S, "古い注文なので、この画面からは登録できませんでした。Wixの画面で入力してください。"); return true;
   });
 }
 /**
@@ -866,7 +1089,7 @@ function sendNow(){
 function queuedDone(S, r){
   if (CHIBA) { S.queued = true; markSent(S, true); S.step = "ok"; renderSend(); return; }
   var t = getTr(); t[S.x.key] = { t: S.tracking, url: r.url, c: S.carrier }; lsSet("km_tr", t);
-  S.url = r.url; S.step = "go"; S.msg = "この注文は切替前の注文なのでWixの画面で入力してください（番号は預かり済み）。"; beep("scan"); renderSend(); render(); updateBadges();
+  S.url = r.url; S.step = "go"; S.msg = "古い注文なので、Wixの画面で入力してください（番号は預かり済み）。"; beep("scan"); renderSend(); render(); updateBadges();
 }
 /** 番号を保存（その注文のWix画面URLも一緒に取っておく）＝手入力の流れ */
 function manualSave(S, why){
@@ -886,10 +1109,13 @@ function verifyTracking(){
 }
 function markSent(S, api){
   var s = getSent(); s[S.x.key] = S.tracking; lsSet("km_sent", s);
+  var at = lsGet("km_sent_at"); if (S.queued) delete at[S.x.key]; else at[S.x.key] = Date.now(); lsSet("km_sent_at", at);   // 預かりの分は時刻を残さない（Wixに手で入れるまで未発送のままなので）
+  if (!S.queued) pkForget(S.x.key);
   var t = getTr(); delete t[S.x.key]; lsSet("km_tr", t);
   beep("ok"); render(); updateBadges();
   if (!api && !MOCK)   // API送信はサーバー側で記録済み
-    call("logManualShipment", [S.x.o.no, S.tracking, S.x.lines.map(function(l){ return l.sku + "×" + l.qty; }).join(" ")]).catch(function(){});
+    call("logManualShipment", [S.x.o.no, S.tracking, S.x.lines.map(function(l){ return l.sku + "×" + l.qty; }).join(" "), S.x.key])
+      .catch(function(){ if (!SEND) doneBar('<b>' + noLbl(S.x.o.no) + ' は、Wixに入っています</b><small>記録（発送連絡ログ）だけ残せませんでした</small>', true); });
 }
 async function scanTracking(file){
   var S = SEND;
@@ -980,7 +1206,7 @@ function toCanvas(img, max){
 
 /* ---------- 伝票用リスト（印刷） ---------- */
 function printLabels(btn){
-  var P = shipPlan(), sent = getSent(), cb = btn.getAttribute("data-print") === "cb";
+  var P = shipPlan(), sent = sentMap(P), cb = btn.getAttribute("data-print") === "cb";
   var list = (cb ? P.cb : P.gm).filter(function(x){ return !sent[x.key] && !isAmz(x.o.no); });   // Amazonの宛先はセラーセントラルで（ここでは取れない）
   if (!list.length) { alert("印刷する注文がありません（Amazonの注文の宛先はセラーセントラルの注文詳細で確認してください）"); return; }
   var nos = list.map(function(x){ return x.o.no; }).filter(function(n){ return /^[0-9]+$/.test(n); });
@@ -1033,52 +1259,106 @@ function printHtml(list, by, where){
 }
 
 /* ---------- 入出庫 ---------- */
+/** 同じ日・同じ商品の出荷は1行に、同じ日の棚卸は1つに畳む。待ち・承認待ち・エラーはまとめない（2026-12-25） */
+function moveBad(r){ return /エラー|失敗|error/i.test(r[9] + r[11]); }
+function groupMoves(list){
+  var out = [], by = {};
+  list.forEach(function(r){
+    var done = r[9] && !/承認待ち|取消|処理中/.test(r[9]) && !moveBad(r), tana = done && r[1].indexOf("棚卸") >= 0;
+    var k = tana ? "棚卸|" + r[0] : done && /出荷/.test(r[1]) ? r.slice(0, 5).join("|") : "";
+    if (k && by[k]) { by[k].rows.push(r); by[k].qty += r[6]; return; }
+    var g = { r: r, rows: [r], qty: r[6], tana: tana }; if (k) by[k] = g; out.push(g);
+  });
+  out.forEach(function(g){ if (g.rows.length === 1) g.tana = false; });
+  return out;
+}
+function moveRow(g){
+  var r = g.r, st = r[9], err = moveBad(r), n = g.rows.length;
+  var stTag = !st ? '<span class="tag wt">反映待ち</span>' : st === "処理中" ? '<span class="tag wt">反映の途中</span>' : st === "承認待ち" ? '<span class="tag wt">承認待ち（蔡さん・MIKURAで承認）</span>' : st === "取消" ? '<span class="tag">取消</span>' : err ? '<span class="tag ng">' + esc(st) + '</span>' : '<span class="tag ok">' + esc(st) + '</span>';
+  var name = r[5] ? r[5].split("｜")[0].trim() : (BY[r[4]] ? BY[r[4]][1] : r[4]);
+  var sign = /入荷|返品|棚卸/.test(r[1]) ? "" : /BO計上/.test(r[1]) ? "BO+" : "−";
+  var h = '<div class="row' + (err ? ' bad' : !st ? ' wait' : '') + '"><span class="q num">' + (r[1].indexOf("棚卸") >= 0 ? '=' : sign) + g.qty + '</span>';
+  h += '<div class="t"><span>' + md(r[0]) + '</span><span class="tag kg">' + esc(moveJa(r[1], r[2], r[3])) + '</span>' + siteTag(r[2]) + (r[3] ? '→' + siteTag(r[3]) : '') + stTag + (n > 1 ? '<span>' + n + '件分</span>' : '') + '</div>';
+  h += '<div class="n">' + esc(cleanName(name)) + '</div>';
+  var rows = g.rows.slice().reverse(), uniq = function(i){ var s = []; rows.forEach(function(x){ if (x[i] && s.indexOf(x[i]) < 0) s.push(x[i]); }); return s.join("、"); };
+  var meta = [r[4], uniq(7), uniq(8)].filter(function(x){ return x; }).join(" ・ ");
+  if (meta) h += '<div class="m">' + esc(meta) + '</div>';
+  if (r[11]) h += '<div class="m" style="' + (err ? 'color:var(--neg)' : '') + '">' + rows.map(function(x){ return esc(x[10]) + ' ' + esc(x[11]); }).join('<br>') + '</div>';
+  return h + '</div>';
+}
 function renderMoves(){
   var pend = pending();
   var h = '<div class="health"><div><div class="l">反映待ち</div><div class="v num ' + (pend.length ? 'zl' : 'z0') + '">' + pend.length + '件</div></div>';
   var lastDone = ""; D.moves.forEach(function(r){ if (r[10]) lastDone = r[10]; });
   h += '<div><div class="l">最後の反映</div><div class="v num">' + esc(lastDone || "—") + '</div></div>';
-  h += '<div><div class="l">反映の間隔</div><div class="v num">10分</div></div></div>';
+  h += '<div><div class="l">反映の間隔</div><div class="v num">5分</div></div></div>';
   h += '<a class="btn" href="' + esc(D.mikura) + '" target="_top">MIKURAで棚卸を入力する</a>';
-  if (GAS) h += '<button class="btn" style="width:100%;font-family:inherit" data-pairqr="1">スマホアプリと連携（QRを表示）</button>' +
-    '<button class="btn" style="width:100%;font-family:inherit" data-pairqrcb="1">蔡さん用の連携（千葉出荷だけ）</button><div id="pairqr"></div>';
-  else if (!MOCK) h += '<button class="btn" style="width:100%;font-family:inherit" data-unpair="1">このスマホの連携を解除</button>';
   h += '<div class="sec">直近の入出庫</div>';
   if (!D.moves.length) h += '<div class="empty">記録はありません</div>';
-  D.moves.slice().reverse().forEach(function(r){
-    var st = r[9], err = /エラー|失敗|error/i.test(r[11]);
-    var stTag = !st ? '<span class="tag wt">反映待ち</span>' : st === "承認待ち" ? '<span class="tag wt">承認待ち（蔡さん・MIKURAで承認）</span>' : st === "取消" ? '<span class="tag">取消</span>' : err ? '<span class="tag ng">' + esc(st) + '</span>' : '<span class="tag ok">' + esc(st) + '</span>';
-    var name = r[5] ? r[5].split("｜")[0].trim() : (BY[r[4]] ? BY[r[4]][1] : r[4]);
-    var sign = /入荷|返品|棚卸/.test(r[1]) ? "" : /BO計上/.test(r[1]) ? "BO+" : "−";
-    h += '<div class="row' + (err ? ' bad' : !st ? ' wait' : '') + '"><span class="q num">' + (r[1].indexOf("棚卸") >= 0 ? '=' : sign) + r[6] + '</span>';
-    h += '<div class="t"><span>' + md(r[0]) + '</span><span class="tag kg">' + esc(r[1]) + '</span>' + siteTag(r[2]) + (r[3] ? '→' + siteTag(r[3]) : '') + stTag + '</div>';
-    h += '<div class="n">' + esc(name) + '</div>';
-    var meta = [r[4], r[7], r[8]].filter(function(x){ return x; }).join(" ・ ");
-    if (meta) h += '<div class="m">' + esc(meta) + '</div>';
-    if (r[11]) h += '<div class="m" style="' + (err ? 'color:var(--neg)' : '') + '">' + esc(r[10]) + ' ' + esc(r[11]) + '</div>';
-    h += '</div>';
+  groupMoves(D.moves.slice().reverse()).forEach(function(g){
+    if (!g.tana) { h += moveRow(g); return; }
+    h += '<details class="mvg"><summary>' + md(g.r[0]) + ' の棚卸<em>' + g.rows.length + '件 ▾</em></summary>' + g.rows.map(function(r){ return moveRow({ r: r, rows: [r], qty: r[6] }); }).join("") + '</details>';
   });
   $("v-moves").innerHTML = h;
 }
 
-/* ---------- Wix同期 ---------- */
+/* ---------- Wixとの連携の記録（2026-12-25 日本語に） ---------- */
+var SYNC_JA = {
+  decremented: "注文で在庫を引いた", decremented_fallback: "担当の場所に無く、もう片方から引いた", sku_not_found: "台帳に無い商品で、在庫を引けなかった", no_shukkamoto: "出荷担当が空で、在庫を引けなかった",
+  wix_push_ok: "Wixの在庫数を直した", wix_push_skipped_unchanged: "Wixの在庫数は同じだった", wix_push_sku_not_found: "Wixに無い商品（正常）", wix_push_skipped_excluded: "Wixの数は動かさない商品",
+  wix_push_skipped_down_only: "Wixの方が少ないので、上げなかった", wix_push_error: "Wixの在庫数を直せなかった", wix_push_exception: "Wixにつながらなかった",
+  verify: "知らせの注文番号が、Wixに見つからなかった", restock_hook: "Wixから在庫の知らせを受けた",
+  skipped_duplicate: "同じ注文の2回目の知らせ（何もしていない）", skipped_not_paid: "支払い前の知らせ（まだ引かない）", lock_busy: "混み合っていて後回しにした", interrupted: "処理が途中で止まっていた（確かめが要る）",
+  retry_now_paid: "あとから入金を確認して在庫を引いた", retry_lookup_failed: "Wixの注文を読めなかった", sweep_missed_paid: "知らせが届いていなかった注文を見つけて在庫を引いた", sweep_search_failed: "Wixの注文を読めなかった", sweep_error: "注文の拾い直しに失敗した",
+  hold_unpaid: "支払い待ちの分を取り置いた", hold_now_paid: "入金を確認した", hold_released: "支払いが無いので在庫に戻した", hold_release_sku_not_found: "台帳に無い商品で、取り置きを戻せなかった", hold_release_stopped: "取り置きを戻す途中で止まった", hold_search_failed: "支払い待ちの注文を読めなかった",
+  konbini_canceled: "期限切れのコンビニ払いを取り消した", konbini_cancel_failed: "期限切れのコンビニ払いを取り消せなかった", canceled_after_paid: "支払いのあとに取り消された", refunded_not_canceled: "全額返金したのに、注文が残っている", paid_after_shipped: "発送のあとに入金された", paid_after_shipped_mail_error: "入金の知らせのメールを送れなかった",
+  mail_error: "知らせのメールを送れなかった", bo_cancel: "取り消された注文の入荷待ちを消した", fallback_mail_sent: "拠点を変えた知らせのメールを送った", fallback_mail_error: "拠点を変えた知らせのメールを送れなかった", watch_alert: "見張りからの知らせ", watch_mail_error: "見張りのメールを送れなかった", bulk_sync_done: "全部の在庫数をWixに送った",
+  manual_edit: "台帳の数を手で直した", reconcile_down: "Wixの数を台帳に合わせて下げた", reconcile_up: "Wixの数を台帳に合わせて上げた"
+};
+/** 入出庫ログの区分 → 画面の言葉。サーバー（照会.gs）の kmMoveJa_ と同じ */
+var MOVE_JA = { "入荷": "入荷した", "出荷（BO消込）": "入荷待ちの分を出荷", "棚卸（実数）": "棚卸で合わせた", "出荷（自社直送）": "自社から直接出した", "出荷（直販・業販）": "直販・業販で出した", "受注（BO計上）": "Wix以外の注文（入荷待ち）", "不良・破損": "不良で外した", "返品受入": "返品が戻った" };
+function moveJa(kind, from, to){ return kind === "拠点間移動" ? (from && to ? from + "から" + to + "へ移した" : "千葉と群馬のあいだで移した") : MOVE_JA[kind] || kind; }
+/** 記録の細かい所。英語の状態名は出さない */
+function syncHow(st, d){
+  d = String(d == null ? "" : d);
+  if (/^(verify|wix_push_sku_not_found|restock_hook|wix_push_exception|sweep_error|.*mail_error)$/.test(st)) return "";
+  if (/^(hold_unpaid|hold_now_paid|skipped_not_paid|retry_now_paid|sweep_missed_paid)$/.test(st)) return /convenience|konbini/i.test(d) ? "コンビニ払い" : "";
+  var m = /^(?:HTTP (\d+)|(\d{3}) [{\[<])/.exec(d); if (m) return "Wixの返事がエラー（" + (m[1] || m[2]) + "）";
+  return d.replace(/^undefined->/, "").replace(/->/g, "→").replace(/^[0-9.]+$/, function(n){ return "在庫数 " + Number(n); });
+}
+function syncJa(st){ var m = /^movement_(.+)$/.exec(st); return m ? moveJa(m[1]) : SYNC_JA[st] || st; }
+/** 在庫もWixの数も変わっていない記録。ふだんは隠す */
+var SYNC_QUIET = /^(payload_|wix_push_skipped_|wix_push_sku_not_found$|skipped_|restock_hook$|fallback_mail_sent$)/, syncAll = false;
 function renderSync(){
-  var rows = D.sync.slice().reverse();
-  var bad = rows.filter(function(r){ return isBad(r[2]); });
-  var h = '<div class="health"><div><div class="l">最後に在庫が動いた</div><div class="v num">' + esc(rows.length ? rows[0][0] : "—") + '</div></div>';
-  h += '<div><div class="l">直近80件の異常</div><div class="v num ' + (bad.length ? 'zn' : 'z0') + '">' + bad.length + '件</div></div>';
-  h += '<div><div class="l">在庫プッシュ成功</div><div class="v num zp">' + rows.filter(function(r){ return r[2] === "wix_push_ok"; }).length + '件</div></div></div>';
-  h += '<div class="sec">Wix同期ログ（新しい順）</div>';
-  rows.forEach(function(r){
-    var b = isBad(r[2]), ok = r[2] === "wix_push_ok" || r[2] === "decremented";
-    var it = BY[r[3]];
-    h += '<div class="row' + (b ? ' bad' : '') + '"><div class="t"><span>' + esc(r[0]) + '</span><span class="tag ' + (b ? 'ng' : ok ? 'ok' : '') + '">' + esc(r[2]) + '</span>' + (r[1] ? '<span>' + esc(r[1]) + '</span>' : '') + '</div>';
-    if (r[3]) h += '<div class="n">' + esc(it ? it[1] : r[3]) + '</div>';
-    if (r[4] || r[3]) h += '<div class="m">' + esc([r[3], r[4]].filter(function(x){ return x; }).join(" ・ ")) + '</div>';
+  var rows = D.sync.filter(function(r){ return !/^payload_/.test(r[2]) && (r[2] !== "verify" || badRow(r)); }).reverse(), bad = badSyncN();
+  var main = rows.filter(function(r){ return badRow(r) || !SYNC_QUIET.test(r[2]); }), list = syncAll ? rows : main;
+  var last = rows.filter(function(r){ return /^(decremented|movement_|manual_edit)/.test(r[2]); })[0];
+  var h = '<div class="health"><div><div class="l">最後に在庫が動いた</div><div class="v num">' + esc(last ? last[0] : "—") + '</div></div>';
+  h += '<div><div class="l">1日のうちの失敗</div><div class="v num ' + (bad ? 'zn' : 'z0') + '">' + bad + '件</div></div>';
+  h += '<div><div class="l">1日でWixに送った</div><div class="v num zp">' + rows.filter(function(r){ return r[2] === "wix_push_ok" && inDay(r); }).length + '件</div></div></div>';
+  h += '<div class="chips"><button data-sy="0" class="' + (syncAll ? '' : 'on') + '">数が動いた記録<b>' + main.length + '</b></button><button data-sy="1" class="' + (syncAll ? 'on' : '') + '">すべて<b>' + rows.length + '</b></button></div>';
+  if (!list.length) h += '<div class="empty">記録はありません</div>';
+  list.slice(0, syncMax).forEach(function(r){
+    var b = badRow(r), ok = /^(wix_push_ok|decremented|hold_now_paid)/.test(r[2]), it = BY[r[3]], no = /^(\d{4,}|AMZ-.+)$/.test(String(r[1])) ? hashNo(String(r[1])) : /^MOVE-/.test(r[1]) ? '入出庫ログ ' + esc(String(r[1]).slice(5)) + '行目' : esc(r[1]);
+    h += '<div class="row' + (b ? ' bad' : '') + '"><div class="t"><span>' + esc(r[0]) + '</span><span class="tag ' + (b ? 'ng' : ok ? 'ok' : '') + '">' + esc(syncJa(r[2])) + '</span>' + (no ? '<span>' + no + '</span>' : '') + '</div>';
+    if (r[3]) h += '<div class="n">' + esc(it ? cleanName(it[1]) : r[3]) + '</div>';
+    var d = syncHow(r[2], r[4]);
+    if (d || r[3]) h += '<div class="m">' + esc([r[3], d].filter(function(x){ return x; }).join(" ・ ")) + '</div>';
     h += '</div>';
   });
-  h += '<div class="foot">wix_push_ok＝Wixへ在庫を送れた／decremented＝受注で減算／wix_push_sku_not_found＝Wixに無いSKU（正常）。同期できたかの判定はGASの実行数ではなくこのログで見ます。</div>';
+  if (list.length > syncMax) h += '<button class="btn" style="width:100%;font-family:inherit" data-sy="more">もっと見る（残り' + (list.length - syncMax) + '件）</button>';
+  h += '<div class="foot">赤い札は、在庫かWixの数が合っていないおそれがあるものです。下の「ログ」の赤い数字は、入出庫ログの反映待ちと、この1日の失敗を足した数です。</div>';
   $("v-sync").innerHTML = h;
+}
+var syncMax = 60;
+
+/* ---------- 設定（めったに使わないもの） ---------- */
+function renderSet(){
+  var h = '';
+  if (GAS) h += '<button class="btn" style="width:100%;font-family:inherit" data-pairqr="1">スマホアプリと連携（QRを表示）</button>' +
+    '<button class="btn" style="width:100%;font-family:inherit" data-pairqrcb="1">蔡さん用の連携（千葉出荷だけ）</button><div id="pairqr"></div>';
+  else if (!MOCK) h += '<button class="btn" style="width:100%;font-family:inherit" data-unpair="1">このスマホの連携を解除</button><div class="foot">新しいスマホをつなぐQRは、パソコンで「カゲヌイ モバイル」を開き、この「設定」から出せます。</div>';
+  $("v-set").innerHTML = h || '<div class="empty">設定はありません</div>';
 }
 
 /* ---------- 画面切替 ---------- */
@@ -1087,7 +1367,7 @@ function render(){
   if (view === "cb") renderCb();
   if (view === "bo") renderBo();
   if (view === "stock") renderStock();
-  if (view === "log") { if (logv === "moves") renderMoves(); else renderSync(); }
+  if (view === "log") { if (logv === "moves") renderMoves(); else if (logv === "sync") renderSync(); else renderSet(); }
 }
 function show(v){
   view = v; doneBar("");
@@ -1105,7 +1385,7 @@ $("v-today").addEventListener("click", function(e){
   var pb = e.target.closest("[data-print]"); if (pb) { printLabels(pb); return; }
   if (e.target.closest("[data-pick]")) { pickOpen = !pickOpen; renderToday(); return; }
   var r = e.target.closest("[data-pk]"); if (!r) return;
-  var p = getPacked(), k = r.getAttribute("data-pk"); if (p[k]) delete p[k]; else p[k] = 1; setPacked(p); renderToday(); updateBadges();
+  togglePacked(r.getAttribute("data-pk")); renderToday(); updateBadges();
 });
 $("smbox").addEventListener("click", function(e){
   unlockAudio();
@@ -1121,6 +1401,9 @@ $("smbox").addEventListener("click", function(e){
   else if (act === "verify") verifyTracking();
   else if (act === "carrier") { SEND.carrier = carrierOf(SEND) === "jp" ? "sagawa" : "jp"; renderSend(); }
   else if (act === "send") sendNow();
+  else if (act === "dupok") { if (confirm(noLbl(SEND.preview.dup.no) + " と " + noLbl(SEND.x.o.no) + " は別のお客様です。この番号で " + noLbl(SEND.x.o.no) + " を登録しますか？")) { SEND.dupOk = SEND.preview.dup.no; sendNow(); } }
+  else if (act === "recheck") recheck(SEND, 0);
+  else if (act === "fresh") { closeSend(); load(); }
   else if (act === "redo") { SEND.step = "in"; SEND.msg = ""; renderSend(); }
   else if (act === "back") { SEND.step = SEND.url ? "go" : "in"; SEND.msg = ""; renderSend(); }
 });
@@ -1135,17 +1418,18 @@ $("v-cb").addEventListener("click", function(e){
   var pb = e.target.closest("[data-print]"); if (pb) { printLabels(pb); return; }
   if (e.target.closest("[data-unpair]")) { unpair(); return; }
   var r = e.target.closest("[data-pk]"); if (!r) return;
-  var p = getPacked(), k = r.getAttribute("data-pk"); if (p[k]) delete p[k]; else p[k] = 1; setPacked(p); renderCb(); updateBadges();
+  togglePacked(r.getAttribute("data-pk")); renderCb(); updateBadges();
 });
 $("donebar").addEventListener("click", function(e){ if (e.target.closest("button")) doneBar(""); });
-$("v-bo").addEventListener("click", function(e){ var m = e.target.closest("[data-bo]"); if (m) { boMode = m.getAttribute("data-bo"); renderBo(); return; } var c = e.target.closest(".bosku"); if (c) c.classList.toggle("open"); });
+$("v-bo").addEventListener("click", function(e){ var m = e.target.closest("[data-bo]"); if (m) { boMode = m.getAttribute("data-bo"); renderBo(); return; } var o = e.target.closest("[data-ord]"); if (o && canInfo()) { openOrder(o.getAttribute("data-ord")); return; } var c = e.target.closest(".bosku"); if (c) c.classList.toggle("open"); });
 $("logseg").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
   logv = b.getAttribute("data-v"); chipOn("logseg", b);
-  $("v-moves").style.display = logv === "moves" ? "" : "none"; $("v-sync").style.display = logv === "sync" ? "" : "none";
+  ["moves", "sync", "set"].forEach(function(v){ $("v-" + v).style.display = logv === v ? "" : "none"; });
   render();
 });
-$("v-moves").addEventListener("click", function(e){
+$("v-sync").addEventListener("click", function(e){ var b = e.target.closest("[data-sy]"); if (!b) return; var a = b.getAttribute("data-sy"); if (a === "more") syncMax += 100; else { syncAll = a === "1"; syncMax = 60; } renderSync(); });
+$("v-set").addEventListener("click", function(e){
   if (e.target.closest("[data-pairqr]")) showPairQr();
   if (e.target.closest("[data-pairqrcb]")) showPairQr(true);
   if (e.target.closest("[data-unpair]")) unpair();
@@ -1157,7 +1441,7 @@ function unpair(){
 }
 $("q").addEventListener("input", renderStock);
 $("fils").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; fil = b.getAttribute("data-v"); renderStock(); });
-$("slist").addEventListener("click", function(e){ var b = e.target.closest("[data-g]"); if (!b || fil !== "all" || $("q").value.trim()) return; var g = b.getAttribute("data-g"); gOpen[g] = !gOpen[g]; renderStock(); });
+$("slist").addEventListener("click", function(e){ var t = e.target.closest("[data-item]"); if (t && canInfo()) { openItem(t.getAttribute("data-item")); return; } var b = e.target.closest("[data-g]"); if (!b || fil !== "all" || $("q").value.trim()) return; var g = b.getAttribute("data-g"); gOpen[g] = !gOpen[g]; renderStock(); });
 $("cars").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; car = b.getAttribute("data-v"); chipOn("cars", b); renderStock(); });
 $("sites").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return; site = b.getAttribute("data-v"); chipOn("sites", b); renderStock(); });
 
@@ -1167,7 +1451,7 @@ function showPair(msg){
   $("loading").style.display = "none";
   var h = '<svg class="logo" viewBox="0 0 32 32" style="width:48px;height:48px"><rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="#5eead4" stroke-width="2.4"/><path d="M8 24 L24 8" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/></svg>';
   h += '<h2>カゲヌイとつなぐ</h2>';
-  h += '<ol><li>パソコンで、いつもの「カゲヌイ モバイル」を開く</li><li>下の「ログ」→「入出庫」→「スマホアプリと連携」を押す</li><li>出てきたQRを、下のボタンで読む</li></ol><div class="foot" style="margin:0 2px 10px">連携用のリンクをもらった方は、下の欄に貼り付けてください。</div>';
+  h += '<ol><li>パソコンで、いつもの「カゲヌイ モバイル」を開く</li><li>下の「ログ」→「設定」→「スマホアプリと連携」を押す</li><li>出てきたQRを、下のボタンで読む</li></ol><div class="foot" style="margin:0 2px 10px">連携用のリンクをもらった方は、下の欄に貼り付けてください。</div>';
   if (canLive()) h += '<button class="bigbtn" id="pairscan">QRを読む</button>';
   h += '<textarea id="pairin" placeholder="または合言葉（64文字）を貼り付け" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>';
   h += '<button class="btn" style="width:100%;font-family:inherit" id="pairsave">この合言葉でつなぐ</button>';
@@ -1197,7 +1481,7 @@ function showPairQr(cb){
     if (cb) {
       box.innerHTML = '<div class="sec">蔡さん用（千葉出荷の一覧と発送登録だけ）</div><div class="qrbox">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) + '</div>' +
         '<textarea readonly style="width:100%;height:64px;font-size:11px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px" onclick="this.select()">' + esc(url) + '</textarea>' +
-        '<div class="foot" style="margin:4px 2px">このリンク（またはQR）を蔡さんに渡す。Android: 開いてChromeのメニュー「アプリをインストール」。iPhone: Safariで開いて「共有 → ホーム画面に追加」→ ホーム画面のアプリの欄にリンクを貼り付け。<br>見えるのは千葉が出す注文とBO入荷分だけ（群馬の注文・在庫・ログは出ません）。止めるときはスクリプトプロパティの PWA_KEY_CHIBA を消す（鈴木さんの端末はそのまま）。</div>';
+        '<div class="foot" style="margin:4px 2px">このリンク（またはQR）を蔡さんに渡す。Android: 開いてChromeのメニュー「アプリをインストール」。iPhone: Safariで開いて「共有 → ホーム画面に追加」→ ホーム画面のアプリの欄にリンクを貼り付け。<br>使えるのは、千葉から出す注文と入荷した分の発送登録です。群馬から出す注文も見えます（見るだけ）。在庫とログは出ません。止めるときはスクリプトプロパティの PWA_KEY_CHIBA を消す（鈴木さんの端末はそのまま）。</div>';
       return;
     }
     box.innerHTML = '<div class="qrbox">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) + '</div>' +
@@ -1247,7 +1531,7 @@ window.__nativePhoto = function(id, dataUrl){        // 「写真で撮る（控
   if (!dataUrl || !SEND) return;
   fetch(dataUrl).then(function(r){ return r.blob(); }).then(function(b){ scanTracking(new File([b], "photo.jpg", { type: "image/jpeg" })); });
 };
-window.__nativeBack = function(){ if (SEND) { closeSend(); return true; } return false; };
+window.__nativeBack = function(){ if (SEND) { closeSend(); return true; } if (INFO.length) { backInfo(); return true; } return false; };
 if (window.KagenuiNative) window.print = function(){ KagenuiNative.print(); };
 var SCAN = null;
 function liveScan(o){
@@ -1316,10 +1600,144 @@ function liveScan(o){
   });
 }
 
+/* ---------- 照会（2026-12-25）: 商品の詳細・注文を調べる ----------
+ * 見るだけで、何も書き込まない。鈴木さんの画面だけ（蔡さんの画面にはボタンを出さず、サーバーも受け付けない）。
+ * INFO は開いている画面の重なり。最後が今見えている画面。「戻る」で1つ前に戻る。 */
+var INFO = [];
+/** 商品の詳細・注文を調べるを使えるか（サーバーが古い間は出さない） */
+function canInfo(){ return !CHIBA && !!D && (!!D.packed || MOCK); }
+function curInfo(){ return INFO[INFO.length - 1]; }
+function openInfo(v){ INFO.push(v); $("im").classList.remove("hidden"); drawInfo(); $("imbox").scrollTop = 0; }
+function closeInfo(){ INFO = []; $("im").classList.add("hidden"); $("imbox").innerHTML = ""; }
+function backInfo(){ INFO.pop(); if (INFO.length) { drawInfo(); $("imbox").scrollTop = curInfo().top || 0; } else closeInfo(); }
+function drawInfo(){
+  var v = curInfo(); if (!v) return;
+  $("imbox").innerHTML = v.kind === "item" ? itemView(v) : v.kind === "order" ? orderView(v) : findView(v);
+}
+/** サーバーに聞く。返事が来たときに、まだその画面が見えていれば描き直す */
+function askInfo(v, fn, arg, put){
+  var n = v.n = (v.n || 0) + 1; v.busy = true; v.err = "";
+  var fin = function(){ v.busy = false; if (curInfo() === v) drawInfo(); };
+  (MOCK ? fetch("mock_info.json").then(function(r){ return r.json(); }).then(function(j){ return j[fn]; }) : call(fn, [arg]))
+    .then(function(r){ if (v.n === n) { put(r); fin(); } }).catch(function(e){ if (v.n === n) { v.err = (e && e.message) || String(e); fin(); } });   // 続けて探したときは、最後に聞いた分だけを使う
+}
+function hashNo(no){ return (/^[0-9]+$/.test(no) ? '#' : '') + esc(no); }
+function infoHead(html){ return '<div class="ih">' + (INFO.length > 1 ? '<button data-i="back" aria-label="1つ前に戻る">&#8249;</button>' : '') + '<h2>' + html + '</h2><button data-i="close" aria-label="閉じる">&#215;</button></div>'; }
+function waitMsg(v, what){ return v.err ? '<div class="smmsg">' + esc(v.err) + '</div><button class="btn" style="width:100%;font-family:inherit" data-i="retry">もう一度読み込む</button>' : v.busy ? '<div class="empty">' + what + 'を読み込み中…</div>' : ''; }
+/** 納期の札。過ぎていれば赤で「◯日超過」 */
+function dueTag(due){ if (!due) return ''; var n = daysAgo(due); return '<span class="tag ' + (n > 0 ? 'ng' : 'wt') + '">納期 ' + md(due) + (n > 0 ? '・' + n + '日超過' : '') + '</span>'; }
+function sinceText(d){ var n = daysAgo(String(d || "").slice(0, 10)); return md(d) + ' 受注' + (n == null ? '' : '（' + (n ? n + '日前' : '今日') + '）'); }
+
+/* --- 商品の詳細 --- */
+function openItem(sku){ var v = { kind: "item", sku: sku }; v.load = function(){ askInfo(v, "itemLog", sku, function(r){ v.log = r.log || []; v.wix = r.wix || null; }); }; v.load(); openInfo(v); }
+function itemView(v){
+  var r = BY[v.sku]; if (!r) return infoHead(esc(v.sku)) + '<div class="empty">在庫の台帳にこの商品がありません</div>';
+  var j = r[8], P = shipPlan(), h = infoHead(esc(cleanName(r[1]) || r[0]));
+  h += '<div class="isk">' + esc(r[0]) + (r[2] ? ' ・ ' + esc(r[2]) : '') + ' ・ 出荷担当 ' + (siteTag(r[3]) || 'なし') + '</div>';
+  h += '<div class="nums"><div><div class="l">千葉</div><div class="v num">' + r[4] + '</div></div><div><div class="l">群馬</div><div class="v num">' + r[5] + '</div></div>' +
+    '<div><div class="l">BO</div><div class="v num' + (r[7] > 0 ? ' zn' : ' z0') + '">' + r[7] + '</div></div><div><div class="l">出荷可能</div><div class="v num ' + zc(j) + '">' + (j == null ? '—' : j) + '</div></div></div>';
+  if (v.wix) h += '<div class="hint" style="margin:2px 0 0">Wixに出ている数 <b class="num">' + v.wix.n + '</b>（' + esc(v.wix.at.slice(5).replace("-", "/")) + ' に確認）</div>';
+  var out = [];
+  [[P.gm, "群馬"], [P.cb, "千葉"]].forEach(function(t){ t[0].forEach(function(x){ x.lines.forEach(function(l){ if (l.sku === v.sku) out.push({ o: x.o, qty: l.qty, site: t[1], bo: x.bo }); }); }); });
+  var wait = P.wait.filter(function(b){ return b.sku === v.sku; }), sum = function(a){ return a.reduce(function(n, x){ return n + x.qty; }, 0); };
+  h += '<div class="sec">これから出す注文（' + out.length + '件' + (out.length ? '・' + sum(out) + '個' : '') + '）</div>';
+  h += out.length ? out.map(function(x){
+    return '<button class="lk" data-ord="' + esc(x.o.no) + '"><span class="q">×' + x.qty + '</span><span class="no">' + hashNo(x.o.no) + '</span><span class="sub">' + sinceText(x.o.d) + '</span><div class="tags">' + (x.o.who ? '<span class="sub">' + esc(x.o.who) + ' 様</span>' : '') + siteTag(x.site) + (x.bo ? '<span class="tag bo">BO・入荷済み</span>' : '') + '</div></button>';
+  }).join("") : '<div class="hint">ありません</div>';
+  h += '<div class="sec">入荷待ちの注文（' + wait.length + '件' + (wait.length ? '・' + sum(wait) + '個' : '') + '）</div>';
+  var few = !v.all && wait.length > 7;                       // 長いときは、下の「数の動き」がすぐ見えるように5件で区切る
+  h += wait.length ? (few ? wait.slice(0, 5) : wait).map(function(b){
+    return '<button class="lk" data-ord="' + esc(b.no) + '"><span class="q">×' + b.qty + '</span><span class="no">' + hashNo(b.no) + '</span><span class="sub">' + sinceText(b.d) + '</span><div class="tags">' + (b.who ? '<span class="sub">' + esc(b.who) + ' 様</span>' : '') + dueTag(b.due) + '</div></button>';
+  }).join("") + (few ? '<button class="btn" style="width:100%;font-family:inherit" data-i="all">残り' + (wait.length - 5) + '件も出す</button>' : '') : '<div class="hint">ありません</div>';
+  h += '<div class="sec">数の動き（新しい順）</div>' + waitMsg(v, "記録");
+  if (v.log) h += v.log.length ? v.log.map(function(l){
+    var no = /^(\d{4,}|AMZ-.+)$/.test(l.ref) ? l.ref : "";
+    return '<div class="lg' + (l.bad ? ' bad' : '') + '"><div><span class="sub">' + esc(l.at.slice(5).replace("-", "/")) + '</span> ' + esc(l.what) + (no ? ' <span class="num">' + hashNo(no) + '</span>' : '') + '</div><div class="how">' + esc(l.how) + (l.note ? '<span class="sub">　' + esc(l.note) + '</span>' : '') + '</div></div>';
+  }).join("") + (v.log.length >= 40 ? '<div class="foot">新しい40件までを出しています。それより前は、現在庫マスターの「Wix同期ログ」シートにあります。</div>' : '') : '<div class="hint">8月30日より後に、数が動いた記録はありません</div>';
+  return h;
+}
+
+/* --- 注文1件 --- */
+var PAY_JA = { PAID: ["支払い済み", "ok"], NOT_PAID: ["未入金", "ng"], PENDING: ["入金待ち", "wt"], PARTIALLY_PAID: ["一部だけ入金", "wt"], PARTIALLY_REFUNDED: ["一部返金", "wt"], FULLY_REFUNDED: ["返金済み", ""], DECLINED: ["決済できず", "ng"] };
+var SHIP_JA = { FULFILLED: ["発送済み", "ok"], PARTIALLY_FULFILLED: ["一部だけ発送", "wt"], NOT_FULFILLED: ["未発送", "wt"] };
+function jaTag(m, k){ var t = m[k] || [k || "不明", ""]; return '<span class="tag ' + t[1] + '">' + esc(t[0]) + '</span>'; }
+function orderTags(d){ return d.status === "CANCELED" ? '<span class="tag ng">取り消し</span>' + jaTag(PAY_JA, d.pay) : d.status === "REJECTED" ? '<span class="tag ng">不成立</span>' : jaTag(PAY_JA, d.pay) + jaTag(SHIP_JA, d.ship); }
+function openOrder(no, d){ var v = { kind: "order", no: String(no), d: d || null }; v.load = function(){ askInfo(v, "orderDetail", v.no, function(r){ v.d = r; }); }; if (curInfo()) curInfo().top = $("imbox").scrollTop; if (!d) v.load(); openInfo(v); }
+/** 明細がいまどうなっているか */
+function lineTag(d, l, P){
+  if (d.status === "CANCELED" || d.status === "REJECTED") return '';
+  if (l.done >= l.qty) return '<span class="tag ok">発送済み</span>';
+  var part = l.done > 0 ? '<span class="tag wt">' + l.done + '個は発送済み</span>' : '';
+  var w = P.wait.filter(function(b){ return b.no === d.no && b.sku === l.sku; })[0];
+  if (w) return part + '<span class="tag bo">入荷待ち</span>' + dueTag(w.due);
+  var has = function(a){ return a.some(function(x){ return x.o.no === d.no && x.lines.some(function(y){ return y.sku === l.sku; }); }); };
+  var s = has(P.gm) ? "群馬" : has(P.cb) ? "千葉" : "";
+  return part + (s ? '<span class="tag wt">出荷待ち</span>' + siteTag(s) : '<span class="tag wt">未発送</span>');
+}
+function orderView(v){
+  var d = v.d, am = isAmz(v.no), h = infoHead((am ? 'Amazon ' : '注文 ') + '<span class="no">' + (am ? esc(v.no.replace(/^AMZ-/, "")) : hashNo(v.no)) + '</span>');
+  if (!d) return h + waitMsg(v, "注文");
+  var P = shipPlan();
+  h += '<div class="oh">' + orderTags(d) + '<span>' + esc(d.at.replace(/-/g, "/")) + '</span></div>';
+  h += '<div style="font-size:16px;margin:6px 0 2px">' + (d.who ? esc(d.who) + ' 様' : am ? '<span class="who">お名前と宛先はセラーセントラルで確認</span>' : '') + (d.buyer ? '<span class="who">　支払った方 ' + esc(d.buyer) + ' 様</span>' : '') + '</div>';
+  if (d.due && d.ship !== "FULFILLED") h += '<div class="who">Amazonの出荷期限 ' + esc(d.due.slice(5).replace("-", "/")) + '</div>';
+  if (d.stale) h += '<div class="warn">前に登録した発送は、Wixで取り消されています（今は未発送の扱い）。</div>';
+  h += '<div class="sec">商品</div>' + d.items.map(function(l){
+    var n = cleanName((BY[l.sku] && BY[l.sku][1]) || l.name || l.sku);
+    return '<button class="lk"' + (BY[l.sku] ? ' data-item="' + esc(l.sku) + '"' : ' disabled') + '><span class="q">×' + l.qty + '</span>' + esc(n) + '<div class="sub">' + esc(l.sku) + '</div><div class="tags">' + lineTag(d, l, P) + '</div></button>';
+  }).join("");
+  h += '<div class="sec">発送</div>';
+  h += (d.sent || []).length ? d.sent.map(function(s, i){
+    return '<div class="trk"><div class="sub who">' + esc(s.at ? s.at.slice(5).replace("-", "/") : "") + '　' + esc(s.by || "運送会社の記録なし") + (s.from ? '　' + esc(s.from) + 'から' : '') + (s.skus && s.skus.length && d.items.length > 1 ? '　' + esc(s.skus.join("・")) : '') + '</div>' +
+      (s.tr ? '<div class="n num">' + esc(fmtTr(s.tr)) + '</div><div class="bt"><button class="btn" data-i="copy" data-v="' + esc(s.tr) + '">番号をコピー</button>' + (s.link ? '<a class="btn" href="' + esc(s.link) + '" target="_blank" rel="noopener">追跡を開く</a>' : '') + '</div>' : '<div class="hint" style="margin:4px 0 0">伝票番号の記録はありません</div>') + '</div>';
+  }).join("") : '<div class="hint">' + (d.sentAt ? (d.sentAt === "-" ? '発送済みです' : '発送済みにした日 ' + md(d.sentAt)) + '（伝票番号の記録はありません）' : 'まだ発送の記録はありません') + '</div>';
+  if (!am) h += '<div class="sec">届け先</div><dl class="kv">' + [["住所", (d.zip ? '〒' + String(d.zip).replace(/^(\d{3})-?(\d{4})$/, "$1-$2") + '　' : '') + (d.addr || "")], ["電話", fmtTel(d.tel)], ["メール", d.mail], ["配送方法", d.how], ["備考", d.note]].filter(function(t){ return t[1]; }).map(function(t){ return '<dt>' + t[0] + '</dt><dd>' + esc(t[1]) + '</dd>'; }).join("") + '</dl>';
+  h += '<div class="sec">社内の記録（新しい順）</div>' + ((d.log || []).length ? d.log.map(function(l){
+    return '<div class="lg' + (l.bad ? ' bad' : '') + '"><div><span class="sub">' + esc(l.at.slice(5).replace("-", "/")) + '</span> ' + esc(l.what) + '</div><div class="how">' + (l.sku ? '<span class="sub">' + esc(l.sku) + '　</span>' : '') + esc(l.how) + '</div></div>';
+  }).join("") : '<div class="hint">ありません</div>');
+  if (d.url) h += '<a class="btn" href="' + esc(d.url) + '" target="_blank" rel="noopener" style="margin-top:12px">Wixの注文画面を開く</a>';
+  return h;
+}
+
+/* --- 注文を探す --- */
+function openFind(){
+  var v = { kind: "find", q: "", res: null };
+  v.load = function(){ if (!v.q.trim()) return; v.res = null; askInfo(v, "findOrders", v.q, function(r){ v.res = r; if (r.one && curInfo() === v) openOrder(r.one.no, r.one); }); drawInfo(); };
+  openInfo(v); var i = $("fq"); if (i) i.focus();
+}
+function findView(v){
+  var h = infoHead('注文を調べる') + '<div class="fbar"><input class="search" id="fq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" placeholder="番号・お名前・電話・メール" value="' + esc(v.q) + '"><button data-i="find"' + (v.busy ? ' disabled' : '') + '>探す</button></div>';
+  h += '<div class="hint">注文番号（下3〜4桁でも可）、お名前（一部でも可）、電話番号、メールアドレス、伝票番号、Amazonの注文番号で探せます。</div>' + waitMsg(v, "注文");
+  if (!v.res) return h;
+  if (!v.res.list.length) return h + '<div class="empty">見つかりませんでした</div>' + (v.res.note ? '<div class="hint">' + esc(v.res.note) + '</div>' : '');
+  return h + '<div class="sec">' + v.res.list.length + '件（新しい順）</div>' + v.res.list.map(function(d){
+    return '<button class="lk" data-ord="' + esc(d.no) + '"><span class="no">' + hashNo(d.no) + '</span><span class="sub">' + esc(d.at.slice(0, 10).replace(/-/g, "/")) + '</span>　' + (d.who ? esc(d.who) + ' 様' : '') +
+      '<div class="sub">' + d.items.slice(0, 3).map(function(l){ return esc(cleanName((BY[l.sku] && BY[l.sku][1]) || l.name || l.sku)) + ' ×' + l.qty; }).join('<br>') + (d.items.length > 3 ? '<br>ほか' + (d.items.length - 3) + '点' : '') + '</div><div class="tags">' + orderTags(d) + '</div></button>';
+  }).join("") + (v.res.note ? '<div class="hint">' + esc(v.res.note) + '</div>' : '');
+}
+$("find").addEventListener("click", function(){ if (canInfo()) openFind(); });
+$("im").addEventListener("click", function(e){
+  if (e.target === this) { closeInfo(); return; }                              // 外側の暗いところ
+  var o = e.target.closest("[data-ord]"); if (o) { openOrder(o.getAttribute("data-ord")); return; }
+  var t = e.target.closest("[data-item]"); if (t) { curInfo().top = $("imbox").scrollTop; openItem(t.getAttribute("data-item")); return; }
+  var b = e.target.closest("[data-i]"); if (!b) return;
+  var a = b.getAttribute("data-i"), v = curInfo();
+  if (a === "close") closeInfo();
+  else if (a === "back") backInfo();
+  else if (a === "copy") { var ok = copyText(b.getAttribute("data-v")); b.textContent = ok ? "コピーしました" : "コピーできませんでした"; }
+  else if (a === "retry") { v.load(); drawInfo(); }
+  else if (a === "find") v.load();
+  else if (a === "all") { var y = $("imbox").scrollTop; v.all = true; drawInfo(); $("imbox").scrollTop = y; }
+});
+$("im").addEventListener("input", function(e){ if (e.target.id === "fq") curInfo().q = e.target.value; });
+$("im").addEventListener("keydown", function(e){ if (e.target.id === "fq" && e.key === "Enter" && !e.isComposing) { e.preventDefault(); e.target.blur(); curInfo().load(); } });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && INFO.length) backInfo(); });
+
 /* ---------- アプリとしての起動 ---------- */
 if (!GAS && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function(){});
 document.addEventListener("visibilitychange", function(){   // 5分以上たって前に戻ってきたら取り直す
   if (document.visibilityState === "visible" && D && !SEND && !SCAN && Date.now() - LOADED_AT > 5 * 60000) load();
+  else if (document.visibilityState === "visible" && D && Date.now() - LOADED_AT > 30000) pkSend(true);   // すぐ戻ったときは、梱包チェックだけ受け取る
 });
 if (!GAS && !MOCK && !apiKey()) showPair();
 else load();
